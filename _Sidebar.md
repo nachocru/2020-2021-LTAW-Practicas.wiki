@@ -1,4 +1,4 @@
-Situar aquí enlace a la página principal
+[Página principal](https://github.com/nachocru/2020-2021-LTAW-Practicas/wiki)
 
 ## Documentación
 
