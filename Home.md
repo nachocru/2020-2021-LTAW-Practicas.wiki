@@ -13,6 +13,13 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 
 # CV
 
+### *Hard skills*
+| Programa | Nivel de manejo | "Horas de vuelo" | Número de aplicaciones realizadas|
+|-------|------|------|------|
+|   Ionic   |   Alto  |   100 |  2  |
+|   Kotlin   |   Medio |   50  |  1   |
+|   Javascript  |   Muy alto |  200  |  3 |
+
 # Descripción técnica del equipo
 
 # Enlaces
