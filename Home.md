@@ -2,10 +2,14 @@
 
 # Wiki de la asignatura LTAW de la URJC 2020-2021
 
-Bienvenidos a la Wiki de Nacho Cruz de la Haza  
+### Bienvenidos a la Wiki de Nacho Cruz de la Haza  
 Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-2021
 
-# Contenido de la wiki
+# Contenido
+* CV
+* Descripción técnica del equipo
+* Enlaces
+* Licencia
 
 
 # Wiki
