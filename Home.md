@@ -13,7 +13,23 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 
 # CV
 
-### *Hard skills*
+### Datos personales
+* **Nombre**: *Nacho Cruz*  
+* **Email**: *nachocruzdelahaza@gmail.com*   
+* **Fecha de nacimiento**: *6-2-1999* 
+
+### Formación
+* **Bachillerato de ciencias** *2015-2017*  
+* **Estudiante de ISAM** *2017-act*  
+* **Curso monitor de ocio y tiempo libre** *2017* 
+
+### Soft skills
+1. Proactividad
+2. Trabajo en equipo
+3. Innovación
+4. Creatividad
+
+### Hard skills
 | Programa | Nivel de manejo | "Horas de vuelo" | Número de aplicaciones realizadas|
 |-------|------|------|------|
 |   Ionic   |   Alto  |   100 |  2  |
