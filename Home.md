@@ -7,11 +7,19 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 
 # Contenido
 * [CV](#CV)
+    * [Datos personales](#Datos-personales)
+    * [Formación](#Formación)
+    * [Experiencia laboral](#Experiencia-laboral)
+    * [Aficiones](#Aficiones)
+    * [Soft skills](#Soft-skills)
+    * [Hard skills](#Hard-skills)
+    * [Redes sociales](#Redes-sociales)
 * [Descripción técnica del equipo](#Descripción-técnica-del-equipo)
 * [Enlaces](#Enlaces)
 * [Licencia](#Licencia)
 
 # CV
+![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/yo.jpg)
 
 ### Datos personales
 * **Nombre**: *Nacho Cruz*  
@@ -47,6 +55,8 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 |   Ionic   |   Alto  |   100 |  2  |
 |   Kotlin   |   Medio |   50  |  1   |
 |   Javascript  |   Muy alto |  200  |  3 |
+
+### Redes sociales
 
 # Descripción técnica del equipo
 
