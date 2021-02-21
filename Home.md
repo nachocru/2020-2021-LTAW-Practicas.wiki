@@ -58,8 +58,9 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 
 ### Redes sociales
 [Canal de youtube](https://www.youtube.com/channel/UCLuhN7xFNDnYfAtoUunxCcg)
-![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/yo.jpg)
-[Instagram](https://www.instagram.com/callatenacho/)
+[Instagram](https://www.instagram.com/callatenacho/)   
+![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/canal_youtube.png)  
+ 
 
 # Descripción técnica del equipo
 
