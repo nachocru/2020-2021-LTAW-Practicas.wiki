@@ -23,6 +23,18 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 * **Estudiante de ISAM** *2017-act*  
 * **Curso monitor de ocio y tiempo libre** *2017* 
 
+### Experiencia laboral
+* **Monitor de ocio y tiempo libre** *2018-act*  
+* **Desarrollador web en Armadillo Amarillo** *2020-act*  
+
+### Aficiones
+
+| Afición | Nivel de obsesión |
+|-------|------|
+|   Música   |   70/100  |
+|   Escape room   |   80/100 |
+|   Juegos de mesa  |   10000/100 |
+
 ### Soft skills
 1. Proactividad
 2. Trabajo en equipo
