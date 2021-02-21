@@ -6,13 +6,19 @@
 Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-2021
 
 # Contenido
-* CV
-* Descripción técnica del equipo
-* Enlaces
-* Licencia
+* [CV](#CV)
+* [Descripción técnica del equipo](#Descripción_técnica_del_equipo)
+* [Enlaces](#Enlaces)
+* [Licencia](#Licencia)
 
+# CV
 
-# Wiki
+# Descripción técnica del equipo
+
+# Enlaces
+
+# Licencia
+
 
 Por hacer:
 
