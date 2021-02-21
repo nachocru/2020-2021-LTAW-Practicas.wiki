@@ -57,7 +57,7 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 |   Javascript  |   Muy alto |  200  |  3 |
 
 ### Redes sociales
-[Canal de youtube](https://www.youtube.com/channel/UCLuhN7xFNDnYfAtoUunxCcg)
+[Canal de youtube](https://www.youtube.com/channel/UCLuhN7xFNDnYfAtoUunxCcg)  
 [Instagram](https://www.instagram.com/callatenacho/)   
 ![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/canal_youtube.png)  
  
@@ -68,11 +68,10 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 
 # Licencia
 
+![](https://github.com/nachocru/2020-2021-LTAW-Practicas/tree/main/P0/wiki)
+
 
 Por hacer:
-
-* Portada o cabecera general (para saber en qué lugar de la wiki estamos)
-* Índice de contenido: Enlaces a las diferentes secciones de la página principal
 * Breve CV sobre ti (no pongas datos personales), pero sí puedes poner enlaces a tus redes sociales u otras páginas personales
 * Descripción técnica del equipo que estás usando para la realización de las prácticas: Hardware, S.O, periféricos...
 * Panel lateral índice, desde el que se irán poniendo los enlaces a las documentaciones de las prácticas
