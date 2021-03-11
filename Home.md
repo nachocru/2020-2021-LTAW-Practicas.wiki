@@ -19,7 +19,6 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 * [Licencia](#Licencia)
 
 # CV
-![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/yo.jpg)
 
 ### Datos personales
 * **Nombre**: *Nacho Cruz*  
@@ -63,6 +62,23 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
  
 
 # Descripción técnica del equipo
+
+* **Portátil Lenovo Ideapad 330**
+    | Carácterística | - |
+|-------|------|
+|   Tamaño de pantalla   |   15.6"  |
+|   Capacidad de disco duro   |   128GB |
+|   Memoria Ram  |  8GB |
+|   Procesador  |  Intel Core i5 |
+ 
+* **Ratón logitech B100**
+* **Tablet Samsung Galaxy Tab**
+| Carácterística | - |
+|-------|------|
+|   Tamaño de pantalla   |   10.1"  |
+|   Memoria  |   32GB |
+|   Color  |  Negro |
+
 
 # Enlaces
 
