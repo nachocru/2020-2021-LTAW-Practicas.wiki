@@ -86,14 +86,10 @@ Aquí encrontrarás todo lo necesario para la asignatura LTAW del curso 20020-20
 
 
 # Enlaces
+[Asinatura LTAW en abierto](https://github.com/myTeachingURJC/2020-2021-LTAW/wiki)
+
+[Documentación nodeJS](https://nodejs.org/es/docs/)
 
 # Licencia
 
-![](https://github.com/nachocru/2020-2021-LTAW-Practicas/tree/main/P0/wiki)
-
-
-Por hacer:
-* Enlaces: Recopilación de enlaces externos que consideres imporatntes, relacionados con la información contenida en esta página principal
-* Licencia: Para indicar las condiciones de uso del material incluido en la documentación. (Ej. yo en mis documentaciones utilizo la licencia libre CC-By-SA)
-
-# HOLA ESTO ES UNA PRUEBA
+![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/license.png)
