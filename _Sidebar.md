@@ -3,6 +3,6 @@
 ## Documentación
 
 * [Práctica 1](https://github.com/nachocru/2020-2021-LTAW-Practicas/wiki/P1:-TIENDA)
-* Práctica 2
+* [Práctica 2](https://github.com/nachocru/2020-2021-LTAW-Practicas/wiki/P1:-TIENDA)
 * [Práctica 3](https://github.com/nachocru/2020-2021-LTAW-Practicas/wiki/P3:-CHAT)
 * Práctica 4
