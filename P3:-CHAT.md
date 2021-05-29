@@ -262,5 +262,10 @@ nuevo se conecte o alguno existente se desconecte.
   - /list, e mostrará el número de usuarios que hay en el chat.
   - /hello, el chat te devolverá el saludo.
   - /date, se te mostrará la fecha y hra actuales.
-9. Puedes iniciar tantas sesiones como quieras en distintas pestañas de navegador. De esta manera muchos usuarios se podrán  
+9. Puedes iniciar tantas sesiones como quieras en distintas pestañas de navegador. De esta manera muchos usuarios se podrán
 comunicar entre si!!
+
+# Mejoras
+Como mejoras para esta práctica se han añadido las siguientes:
+- Posibilidad de identificar a los usuarios con un nombre de usuario.
+- Posibilidad de personalizar el color de los mensajes del chat de cada usuario.
