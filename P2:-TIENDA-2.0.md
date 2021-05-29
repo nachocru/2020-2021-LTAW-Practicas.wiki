@@ -331,16 +331,16 @@ function setProductData(name) {
 Además distinguimos si tiene stock para añadirlo al carrito o si no quedan unidades.
 
 # Manual de usuario
-Hola comprador con buen gusto! A continuación le vamos a explicar las claves para poder acceder a la tienda con lo último en juegos de mesa. Solo tendrá que seguir los siguientes pasos:
+Saludos telecomprador. ¿Estás preparado para completar tu pedido en los mejores juegos de mesa? Pues sólo tendrás que seguir los siguientes pasos:
 1. Descarga el repositorio correspondiente a la carpeta de tienda.
 2. Una vez descargada, abra un terminal en dicha carpeta o bien abriendo el proyecto desde el **Visual Studio Code**
 3. Ejecute el siguiente comando: *node tienda.js*. Esto lanzará el servidor de la tienda que ya estará lista para su navegación.
 4. Abra un navegador y escriba *localhost:9000* o bien *127.0.0.1:9000*.
-5. Ya está dentro de la tienda!! Ahora siéntase libre de navegar y ver los productos tan interesantes que tenemos. Procedemos a explicarle el funcionamiento de las siferentes pantalllas:
-  - **Pantalla princial:** En esta pantalla verá todos los productos disponibles en la tienda. Si pasa el ratón sobre la tarjeta de cualquier producto verá cómo esta se gira, mostrando otra imagen del juego en cuestión y un enlace para saber más acerca del producto.
-  - **Pantalla de producto:** Pincando en los enlaces de los productos accederá a la página del producto en cuesión. Aquí encontrará en primer lugar un carrusel de fotos que puede pasar pinchando en las flechas o bien en los puntitos inferiores. A continuación verá una ficha técnica con información sobre el producto seleccionado y por último un botón que le permite regresar a la pantalla inicial.
-  - **Pantalla de listado:** Si usted escribe en la url *localhost:9000/ls* se le mostrará una pantalla con el listado de todos los ficheros disponibles en esta práctica, ya sean ficheros html, css o imágenes propiamente dichas. Pulsando sobre cualquiera de ellos le llevará al contenido solicitado.
-  - **Pantalla de error:** Si decides escribir una url que no exista dentro del proyecto (que no sea ninguna de las mostradas en el apartado del listado) se te redit¡rigirá a esta pantalla de error personalizada.
+5. Ya está dentro de la tienda!! Ahora siéntase libre de navegar y ver los productos tan interesantes que tenemos. Procedemos a explicarle el funcionamiento de las siferentes pantallas:
+  - **Pantalla princial:** En esta pantalla verá todos los productos disponibles en la tienda. Si pasa el ratón sobre la tarjeta de cualquier producto verá cómo esta se gira, mostrando otra imagen del juego en cuestión y un enlace para saber más acerca del producto. Además tendremos un buscador donde se puede escribir y si lo escrito coincide con el nombre de algún producto se desplegará un menú donde se puede pinchar para acceder a los detalles de ese producto. La primera vez que entremos no estaremos logueados por lo que se nos habilitará un enlace para iniciar sesión. También tenemos un enlace al carrito para ver lo que hemos añadido hasta ahora (siempre que estemos logeados).
+  - **Pantalla de login:** En esta pantalla tendremos la oportunidad de loguearnos con nuestro nombre de usuario y contraseña. Si coincide con algún usuario de la base de datos se nos llevará a la pantalla de login exitoso. En caso contrario nos dirigirá a la pantalla de login fallido.
+  - **Pantalla de producto:** Pinchando en los enlaces de los productos accederá a la página del producto en cuesión. Aquí encontrará en primer lugar un carrusel de fotos que puede pasar pinchando en las flechas o bien en los puntitos inferiores. A continuación verá una ficha técnica con información sobre el producto seleccionado y el stock disponible. Si queda stock se nos dará la posibilidad de añadir el producto al carrito siemrpe y cuando estemos logueados, momento en el que nos dirigirá a la patalla de *producto añadido al carito*. Por último tenemos un botón que le permite regresar a la pantalla inicial.
+  - **Pantalla de carrito:** Si pinchamos en el carrito o bien se accede a tramitar el pedido cuando hemos añadido algún producto al carrito se nos desplegará la pantalla del carrito. En esta pantalla vermos un resumen del pedido y se nos pedirá introducir nuestra dirección de envío y número de tarjeta de crédito. Si finalizamos la compra se reseteará el carrito, y podremos volver a hacer algún pedido. 
 
 # Mejoras
 Como mejoras para esta práctica se han añadido las siguientes:
