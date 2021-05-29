@@ -213,8 +213,8 @@ Hola comprador con buen gusto! A continuación le vamos a explicar las claves pa
 5. Ya está dentro de la tienda!! Ahora siéntase libre de navegar y ver los productos tan interesantes que tenemos. Procedemos a explicarle el funcionamiento de las siferentes pantalllas:
   - **Pantalla princial:** En esta pantalla verá todos los productos disponibles en la tienda. Si pasa el ratón sobre la tarjeta de cualquier producto verá cómo esta se gira, mostrando otra imagen del juego en cuestión y un enlace para saber más acerca del producto.
   - **Pantalla de producto:** Pincando en los enlaces de los productos accederá a la página del producto en cuesión. Aquí encontrará en primer lugar un carrusel de fotos que puede pasar pinchando en las flechas o bien en los puntitos inferiores. A continuación verá una ficha técnica con información sobre el producto seleccionado y por último un botón que le permite regresar a la pantalla inicial.
-  - **Pantalla de listado: ** Si usted escribe en la url *localhost:9000/ls* se le mostrará una pantalla con el listado de todos los ficheros disponibles en esta práctica, ya sean ficheros html, css o imágenes propiamente dichas. Pulsando sobre cualquiera de ellos le llevará al contenido solicitado.
-  - **Pantalla de error: **Si decides escribir una url que no exista dentro del proyecto (que no sea ninguna de las mostradas en el apartado del listado) se te redit¡rigirá a esta pantalla de error personalizada.
+  - **Pantalla de listado:** Si usted escribe en la url *localhost:9000/ls* se le mostrará una pantalla con el listado de todos los ficheros disponibles en esta práctica, ya sean ficheros html, css o imágenes propiamente dichas. Pulsando sobre cualquiera de ellos le llevará al contenido solicitado.
+  - **Pantalla de error:** Si decides escribir una url que no exista dentro del proyecto (que no sea ninguna de las mostradas en el apartado del listado) se te redit¡rigirá a esta pantalla de error personalizada.
 
 # Mejoras
 Como mejoras para esta práctica se han añadido las siguientes:
