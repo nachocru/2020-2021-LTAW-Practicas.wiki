@@ -20,12 +20,30 @@ Dentro de esta carpeta nos encontramos los siguientes archivos:
 * **gitignore**: *Fichero que omite que se suban los módulos de node*  
 * **chat-server.js**: *Seervidor de nuestro chat*   
 * **package-loock.json**: *Con las dependencias del programa* 
-* **package-loock.json**: *Con las dependencias del programa*
+* **package.json**: *Con la información del proyecto*
+* **public**: *Carpeta con los ficheros estáticos*
+  * **background.png**: *Imagen de fondo del chat*
+  * **chat-client.js**: *Cliente js que atenderá las peticiones de los usuarios*
+  * **chat.html**: *Página estática de nuestro chat*
+  * **chat.css**: *Página de estilo de nuestro chat*
+  * **home.html**: *Página estática de nuestra pantalla de inicio*
+  * **home.css**: *Página de estilo de nuestra pantalla de inicio*
+
+Vamos a dividir la explicación de la parte técnica entre front y back:
+
+## Front
+
+Inicialmente tenemos la página de inicio llamada home.html, que será la que se cargue al escribir en el  
+navegador la dirección de nuestro localhost seguido del puerto donde escucha el servidor.
+
+Esta será una página normal html cuyos estilos están definidos en el fichero home.css también en la carpeta public  
+mediante ``` <link rel="stylesheet" href="home.css"> ```
+
 
 ### Formación
 * **Bachillerato de ciencias** *2015-2017*  
 * **Estudiante de ISAM** *2017-act*  
-* **Curso monitor de ocio y tiempo libre** *2017* 
+* **Curso monitor de ocio y tiempo libre** *2017* o 
 
 ### Experiencia laboral
 * **Monitor de ocio y tiempo libre** *2018-act*  
