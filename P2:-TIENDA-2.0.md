@@ -22,15 +22,16 @@ Dentro de esta carpeta nos encontramos los siguientes archivos:
 * **added-success.html**: *Página que se muestra cuando añadimos un producto al carrito*
 * **cart.html**: *Página que se muestra cuando accedemos al carrito*
 * **login.html**: *Página con el formulario para hacer login*
-* **login.html**: *Página con el formulario para hacer login*
-* **added-success.html**: *Página que se muestra cuando añadimos un producto al carrito*
-  * **error.css**
-  * **home.css**
-  * **product-detail.css**
-* **product_images**: *Carpeta con todas las fotos usadas en la práctica*
-* **product_details.html**: *Carpeta con todas las páginas estáticas de los productos*
+* **login-fail.html**: *Página que se muestra cuando el login es incorrecto*
+* **login-success.html**: *Página que se muestra cuando el login es correcto*
+* **not-logged.html**: *Página que se muestra cuando un usuario no logueado quiere añadir productos al carrito*
+* **shop-finish.html**: *Página que se muestra cuando procesamos la compra*
+* **tienda.json**: *Base de datos de nuestra tienda, con los usuarios, productos y pedidos*
+* **client.js**: *Cliente que usamos para hacer nuestras peticiones AJAX*
+* **styles**: *Carpeta donde guardamos todos los ficheros de estilos de las diferentes páginas*
+* **product_images**: *Carpeta donde guardamos todas las imágenes de la práctica*
 
-Vamos a dividir la explicación de la parte técnica entre front y back:
+Vamos a dividir la explicación de la parte técnica entre base de datos, front y back:
 
 ## Front
 
