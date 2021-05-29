@@ -41,9 +41,9 @@ En la *head* de cada fichero html deberemos poner algo así:
 </head>
 ```
 Esto indica que se trata de un fichero codificado en utf-8, el título de la página y su fichero de estilos.
-Las diferentes páginas estáticas se han realizado con el típico formato de contenedores anidados, pero  
+Las diferentes páginas estáticas se han realizado con el típico formato de contenedores anidados, pero 
 hemos implementado 2 funciones que dotan a la práctica de un aspecto visual muy logrado.
-El primero de ellos se encuentra dentro de la página de inicio: **hhome.html**. Cada uno de los productos  
+El primero de ellos se encuentra dentro de la página de inicio: **hhome.html**. Cada uno de los productos
 mostrados en la tienda están contenidos en una card como la siguiente:
 ```html
             <div class="viewport" href="product_details.html/catan-detail.html">
@@ -98,10 +98,7 @@ como si la carta estuviera rotando:
 }
 ```
 
-La otra implementación destacada desde la parte de front se sitúa dentro de las páginas de detalle de los productos  
-(que son todas iguales con los datos relativos a cada producto).
-En concreto hemos implementado un carrusel con las imágenes del producto, en el que se puede pinchar para ver  
-distintas imágenes del producto elegido. El código html es el siguiente:
+La otra implementación destacada desde la parte de front se sitúa dentro de las páginas de detalle de los productos (que son todas iguales con los datos relativos a cada producto). En concreto hemos implementado un carrusel con las imágenes del producto, en el que se puede pinchar para ver distintas imágenes del producto elegido. El código html es el siguiente:
 ```html
                 <div class="slide-inner">
                     <input class="slide-open" type="radio" id="slide-1" name="slide" aria-hidden="true" hidden="" checked="checked">
@@ -126,113 +123,87 @@ distintas imágenes del producto elegido. El código html es el siguiente:
                     </ol>
                 </div>
 ```
-Nos fijamos en como hemos dotado a cada imagen con un cierto id, al cual se llamará cuando pulsemos en las flechas para pasar a la imagen previa o siguiente y a los puntitos que se meustran la parte inferior del navegador. Esta lógica nos consigue un efecto muy  
+Nos fijamos en como hemos dotado a cada imagen con un cierto id, al cual se llamará cuando pulsemos en las flechas para pasar a la imagen previa o siguiente y a los puntitos que se meustran la parte inferior del navegador. Esta lógica nos consigue un efecto muy 
 interesante y dota a la tienda de un aspecto muy profesional.
-El resto del contenido de las páginas estáticas y de estilos son meramente subjetivos para adaptar la interfaz de la tienda  
+El resto del contenido de las páginas estáticas y de estilos son meramente subjetivos para adaptar la interfaz de la tienda 
 a un estilo sencillo y agradable para el usuario.
 
 ## Back
 
-La parte de back o servidor se compone únicamente de un fichero, el **chat-server.js**.
-Lo primero que debemos hacer es cargar las dependencias, definir una variable para el conteo de usuarios conectados,  
-definir el puerto donde escuchará el servidor, crear la aplicación web, el servidor y el servidor de websockets:
+La parte de back o servidor se compone únicamente de un fichero, el **tienda.js**.
+Primero cargamos las dependencias:
 ```javascript
-//-- Cargar las dependencias
-const socket = require('socket.io');
 const http = require('http');
-const express = require('express');
-const colors = require('colors');
 const fs = require('fs');
-
-var users = 0; // Contador con el número de usuarios conectados al chat
-
-const PUERTO = 9000; // Puerto donde escuchamos
-
-//-- Crear una nueva aplciacion web
-const app = express();
-
-//-- Crear un servidor, asosiaco a la App de express
-const server = http.Server(app);
-
-//-- Crear el servidor de websockets, asociado al servidor http
-const io = socket(server);
+const PORT = 9000 // Puerto donde escuchamos 
 ```
-Nuestro punto de entada a la aplicación nos redirigirá a la pantalla de home:
-```javascript
-app.get('/', (req, res) => {
-    res.send(fs.readFileSync('./public/home.html', 'utf-8'));
-});
-```
-Y cuando se reciba la url de procesamiento nos llevará a la sala del chat, donde se realizará la conexión de los websockets:
-```javascript
-app.get('/procesar', (req, res) => {
-    res.send(fs.readFileSync('./public/chat.html', 'utf-8'));
-});
-```
-Por último vamos a analizar la función principal de recepción de mensajes por parte del servidor:
-```javascript
-io.on('connect', (socket) => {
+Y a continuación creamos un servidor que atenderá las llamadas que se le hagan:
 
-    users += 1;
+```javascript
+const server = http.createServer((req, res) => {
 
-    console.log('** NUEVA CONEXIÓN **'.yellow);
-    io.send('Nuevo usuario conectado');
-    socket.send('Bienvenid@ al chat de Nacho :)');
-    //-- Evento de desconexión
-    socket.on('disconnect', function() {
-        users -= 1;
-        console.log('** CONEXIÓN TERMINADA **'.yellow);
-        io.send('Usuario desconectado');
-    });
+    console.log("Petición recibida!");
+    const myURL = new URL(req.url, 'http://' + req.headers['host']);
+    console.log("URL solicitada: " + myURL.pathname);
 
-    //-- Mensaje recibido
-    socket.on("message", (msg) => {
-        // -- Comprobamos si es un comando
-        if (msg.split(': ')[1].startsWith('/')) {
-            switch (msg.split(': ')[1]) {
-                case '/help':
-                    socket.send('Estos son los comandos disponibles en la sala de chat:<br> /help: Donde se encuentra ahora, se muestra un menú con las posibles opciones del chat.<br> /list: Se mostrará el número de usuarios conectados al chat.<br> /hello: El chat le devolverá el saludo.<br> /date: Se mostrará la fecha actual.' + users);
-                    break;
-                case '/list':
-                    socket.send('Usuarios conectados: ' + users);
-                    break;
-                case '/hello':
-                    socket.send('Hola! Espero que estés teniendo una agradable conversación!');
-                    break;
-                case '/date':
-                    var currentdate = new Date();
-                    var datetime = "Hoy es " + currentdate.getDate() + "/" +
-                        (currentdate.getMonth() + 1) + "/" +
-                        currentdate.getFullYear() + " y son las " +
-                        currentdate.getHours() + ":" +
-                        currentdate.getMinutes() + ":" +
-                        currentdate.getSeconds();
-                    socket.send(datetime);
-                    break;
-                default:
-                    // No hacer nada, tampoco se reenvía el mensaje.
-                    break;
-            }
-        } else {
-            console.log("Mensaje Recibido!: " + msg.blue);
-            //-- Reenviarlo a todos los clientes conectados
-            io.send(msg);
+    let page = '' //-- Página que queremos cargar
+    if (myURL.pathname == "/") { //-- Cuando lanzamos nuestra página web
+        page = './home.html'
+    } else if (myURL.pathname == "/ls") { // Listado con todos los ficheros de la practica
+        page = './ls.html'
+    } else { // -- En cualquier otro caso
+        page = '.' + myURL.pathname;
+    }
+
+    console.log("Página solicitada: " + page)
+
+    content = page.split(".").pop()
+    console.log("Contenido de la página: " + content);
+
+    fs.readFile(page, (err, data) => {
+        let code = 200;
+        let code_msg = "OK";
+        let content_type = "text/html";
+
+        if (err) { // Mostramos la página de error
+            console.log('ha habido error')
+            var HOME_HTML = fs.readFileSync('./error.html', 'utf-8');
+            res.statusCode = 404;
+            res.statusMessage = "Ha habido un error";
+            res.setHeader('Content-Type', "text/html");
+            res.write(HOME_HTML);
+            return res.end();
         }
-
+        switch (content) {
+            case 'html':
+                content_type = "text/html";
+            case 'css':
+                content_type = "text/css";
+            default:
+                content_type = content;
+        }
+        res.statusCode = code;
+        res.statusMessage = code_msg;
+        res.setHeader('Content-Type', content_type);
+        res.write(data);
+        res.end();
     });
 
 });
 ```
-Cuando se produce una nueva conexión *(io.on)* se aumenta la variable de usuarios conectados en 1, se le envía  
-un mensaje de saludo a ese usuario con *socket.send* y se avisa a todos los usarios de que hay uno nuevo conectado  
-con io.send. De igual forma, cuando un usario se desconecta, realizamos los mismos pasos a la inversa.
-Entraremos en socket.on cuando se reciba un mensaje, y tras quitarle la parte inicial correspondiente al nombre  
-del usario mediante un split, comprobaremos si se trata de un mensaje o un comando que empieza por /. Si se trata  
-de un mensaje normal, se reenvía a todos los usarios para que lo vean, pero si se trata de un comando especial  
-solo se le enseñará al usuario que lo ha solicitado. Para el comando especial */date* hemos utilizado el método de javascript  
-getDate para obtener la fecha actual, que se guardará en un formato Date. Posteriormente le iremos dando el formato que nos  
-interesa extrayendo el mes, día, año, etc.
+Lo que hacemos cuando recibimos una petición es cargar la url solicitada y en una primera instancia  
+verificamos si se trata de la página principal, el listado o cualquier otro contenido solicitado.
+Ahora distinguiremos diferentes situaciones en función del contenido que se haya solicitado. Por 
+defecto ofreceremos un contenido tipo *text/html* con un code *200*, aunque este código cambiará en caso de no  
+encontrar la página solicitada por el usuario, al escribir una url incorrecta por ejemplo, momento en el cual  
+se mostrará una página de error. Por último debemos controlar si el contenido a mostrar es tipo html, css, imagen, etc.
+Esto se consigue con el método split que recorta el string por un caacter en concreto, en nuestro caso el '.' 
+y nos quedamos con la última parte haciendo un *.pop()* que será la que nos indique el tipo de contenido deseado.
 
+Ya solo queda lanzar el servidor:  
+```javascript
+server.listen(PORT);
+```
 # Manual de usuario
 Bienvenid@ cibernauta, a continuación deberá seguir los siguientes pasos para poder chatear!
 1. En primer lugar descarga el repositorio correspondiente a este chat.
