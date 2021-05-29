@@ -20,8 +20,9 @@ Dentro de esta carpeta nos encontramos los siguientes archivos:
 * **home.html**: *Página estática de nuestra pantalla de inicio en la tienda*  
 * **product-detail.html**: *Página que muestra el contenido de un producto, cuyos datos carga de forma dinámica*
 * **added-success.html**: *Página que se muestra cuando añadimos un producto al carrito*
-* **added-success.html**: *Página que se muestra cuando añadimos un producto al carrito*
-* **added-success.html**: *Página que se muestra cuando añadimos un producto al carrito*
+* **cart.html**: *Página que se muestra cuando accedemos al carrito*
+* **login.html**: *Página con el formulario para hacer login*
+* **login.html**: *Página con el formulario para hacer login*
 * **added-success.html**: *Página que se muestra cuando añadimos un producto al carrito*
   * **error.css**
   * **home.css**
