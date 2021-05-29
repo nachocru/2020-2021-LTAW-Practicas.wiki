@@ -33,6 +33,94 @@ Dentro de esta carpeta nos encontramos los siguientes archivos:
 
 Vamos a dividir la explicación de la parte técnica entre base de datos, front y back:
 
+## Base de datos
+
+Para la base de datos haremos uso de un fichero llamado **tienda.json** donde guardaremos la siguiente información:
+
+|         | Usuarios | Productos| Pedidos |
+|---------|-------|------|------|
+|  Contenido |   Nombre, contraseña, nombre real y email   |   Nombre, precio, descripción, foto, foto alternativa, link y stock  |   Usuario, dirección, númro de tarjeta y productos con nombre y cantidad | 
+
+Este sería el fichero inicial de nuestra base de datos:
+```json
+{
+    "users": [{
+            "name": "nachocru",
+            "password": "nachocru",
+            "real_name": "Nacho",
+            "email": "nachocruz@gmail.com"
+        },
+        {
+            "name": "root",
+            "password": "root",
+            "real_name": "Root",
+            "email": "root@gmail.com"
+        }
+    ],
+    "products": [{
+            "name": "Zombicide",
+            "price": 89.99,
+            "description": "Un juego de zombies",
+            "photo": "product_images/zombicide.png",
+            "alternative_photo": "product_images/zombicide-back.png",
+            "link": "zombicide-detail.html",
+            "stock": 3
+        },
+        {
+            "name": "Catan",
+            "price": 36.99,
+            "description": "Un juego de agricultura",
+            "photo": "product_images/catan.jpg",
+            "alternative_photo": "product_images/catan-back.jpeg",
+            "link": "catan-detail.html",
+            "stock": 4
+        },
+        {
+            "name": "Virus",
+            "price": 14.99,
+            "description": "Un juego de pandemias",
+            "photo": "product_images/virus.jpg",
+            "alternative_photo": "product_images/virus-back.png",
+            "link": "virus-detail.html",
+            "stock": 10
+        },
+        {
+            "name": "Risk Star Wars",
+            "price": 29.99,
+            "description": "Un juego de conquista espacial",
+            "photo": "product_images/risk.jpg",
+            "alternative_photo": "product_images/risk-back.jpg",
+            "link": "risk-detail.html",
+            "stock": 4
+        },
+        {
+            "name": "Exploding Kittens",
+            "price": 19.99,
+            "description": "Un juego de gatitos",
+            "photo": "product_images/exploding.jpg",
+            "alternative_photo": "product_images/explodding-back.png",
+            "link": "exploding-detail.html",
+            "stock": 7
+        },
+        {
+            "name": "Harry Potter juego de mesa",
+            "price": 39.99,
+            "description": "Un juego de magia",
+            "photo": "product_images/harry.jpg",
+            "alternative_photo": "product_images/harry-back.png",
+            "link": "harry-details.html",
+            "stock": 6
+        }
+    ],
+    "orders": [{
+        "user": "nachocru",
+        "direction": "Madrid",
+        "card": "123456789",
+        "products": [{ "name": "Zombicide", "quantity": 1 }]
+    }]
+}
+```
+
 ## Front
 
 Para la parte del front hemos hecho uso principalmente de páginas html con sus respectivos ficheros css.
