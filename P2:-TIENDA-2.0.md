@@ -119,183 +119,125 @@ Este sería el fichero inicial de nuestra base de datos:
         "products": [{ "name": "Zombicide", "quantity": 1 }]
     }]
 }
-```
 
 ## Front
 
-Para la parte del front hemos hecho uso principalmente de páginas html con sus respectivos ficheros css.
-En la *head* de cada fichero html deberemos poner algo así:
+La parte de front consiste básicamente en páginas html. La gran diferencia que hemos implementado respecto a la práctica anterior es el uso de informació dinámica, que el servidor nos sirve directamente desde la base de datos. De esta forma, si en el futuro queremos cambiar el nombre de algún producto, su foto o lo que sea, bastará con cambiarlo en el fichero de base de datos y ya se actualizará en todas las pantallas de la web. Esto se consigue poniendo identificadores como los siguientes y con el método replae por parte del servidor, que veremos más adelante en la parte del back:
 ```html
-<head>
-    <meta charset="utf-8">
-    <title>La tienda de Nacho</title>
-    <link rel="stylesheet" href="styles/home.css">
-</head>
-```
-Esto indica que se trata de un fichero codificado en utf-8, el título de la página y su fichero de estilos.
-Las diferentes páginas estáticas se han realizado con el típico formato de contenedores anidados, pero 
-hemos implementado 2 funciones que dotan a la práctica de un aspecto visual muy logrado.
-El primero de ellos se encuentra dentro de la página de inicio: **hhome.html**. Cada uno de los productos
-mostrados en la tienda están contenidos en una card como la siguiente:
-```html
-            <div class="viewport" href="product_details.html/catan-detail.html">
-                <div class="flip-card">
-                    <div class="card-front">
-                        <p>Catán<br> 36,99 €
-                        </p>
-                        <img class="product_img" src="product_images/catan.jpg">
-                    </div>
-                    <div class="card-back">
-                        <a class="card-link" href="product_details.html/catan-detail.html">Saber más...</a>
-                        <img class="product_img" src="product_images/catan-back.jpeg">
-                    </div>
-                </div>
-            </div>
-
             <div class="viewport">
                 <div class="flip-card">
                     <div class="card-front">
-                        <p>Zombicide<br> 89,99 €
+                        <p>PRODUCT3<br> PRICE3 €
                         </p>
-                        <img class="product_img" src="product_images/zombicide.png">
+                        <img class="product_img" src="PHOTO3">
                     </div>
                     <div class="card-back">
-                        <a class="card-link" href="product_details.html/zombicide-detail.html">Saber más...</a>
-                        <img class="product_img" src="product_images/zombicide-back.png">
+                        <a class="card-link" href="LINK3">Saber más...</a>
+                        <img class="product_img" src="ALTERNATIVE_PHOTO3">
                     </div>
                 </div>
             </div>
 ```
-Esto divide a las tarjetas en 2 partes. 
- - Una parte frontal que estará activa or defecto.
- - Una parte frontal que estará activa cuando el ratón pase sobre la tarjeta.
+Tmabién desde a parte del front vamos a destacar el uso de las peticione **AJAX** para la búsqueda de autocompletado en el buscador de productos, los cuales se muestran en el caso de que **contengan** los caracteres escritos en la caja de búsqueda.
+Para hacer uso de este cliente debemos incluir en el fichero html el script ```<script src="client.js" defer></script>``` y hacer uso del programa cliente:
+```javascript
 
-La transición entre una y otra la conseguimos por medio de las siguientes clases, que incluirán una animación  
-como si la carta estuviera rotando:
-```css
-.flip-card .card-back {
-    -moz-transform: rotateY(-180deg);
-    -webkit-transform: rotateY(-180deg);
-    transform: rotateY(-180deg);
-    z-index: 800;
-}
-.flip-card:hover .card-front {
-    -moz-transform: rotateY(180deg);
-    -ms-transform: rotateY(180deg);
-    -webkit-transform: rotateY(180deg);
-    transform: rotateY(180deg);
-    -moz-transform: perspective(300) rotateY(180deg);
-    -webkit-transform: perspective(300) rotateY(180deg);
-    transform: perspective(300) rotateY(180deg);
+//-- Elementos HTML para mostrar informacion
+const display1 = document.getElementById("display1");
+
+//-- Caja de busqueda
+const caja = document.getElementById("caja");
+
+//-- Retrollamda del boton de Ver productos
+caja.oninput = () => {
+
+    //-- Crear objeto para hacer peticiones AJAX
+    const m = new XMLHttpRequest();
+
+    //-- Función de callback que se invoca cuando
+    //-- hay cambios de estado en la petición
+    m.onreadystatechange = () => {
+
+        //-- Petición enviada y recibida. Todo OK!
+        if (m.readyState == 4) {
+
+            //-- Solo la procesamos si la respuesta es correcta
+            if (m.status == 200) {
+
+                //-- La respuesta es un objeto JSON
+                let productos = JSON.parse(m.responseText)
+
+                console.log("PRODUCTOOOS: " + productos);
+
+                //-- Borrar el resultado anterior
+                display1.innerHTML = "";
+
+                //--Recorrer los productos del objeto JSON
+                for (let i = 0; i < productos.length; i++) {
+                    let link;
+                    switch (productos[i]) {
+                        case 'Risk Star Wars':
+                            link = 'risk-detail.html';
+                            break;
+                        case 'Exploding Kittens':
+                            link = 'exploding-detail.html';
+                            break;
+                        case 'Harry Potter juego de mesa':
+                            link = 'harry-details.html';
+                            break;
+                        default:
+                            link = productos[i].toLowerCase() + '-detail.html'
+                            break;
+                    }
+
+                    //-- Añadir cada producto al párrafo de visualización
+                    display1.innerHTML += '<div class="search"><a href="' + link + '">' + productos[i] + '</a></div>';
+                    //display1.innerHTML += '<a class="search" href="' + productos[i].toLowerCase(); + '-detail.html">' + productos[i] + '</a>';
+                }
+
+            } else {
+                //-- Hay un error en la petición
+                //-- Lo notificamos en la consola y en la propia web
+                console.log("Error en la petición: " + m.status + " " + m.statusText);
+                display1.innerHTML += '<p>ERROR</p>'
+            }
+        }
+    }
+
+    console.log(caja.value.length);
+
+    //-- La peticion se realia solo si hay al menos 1 carácter
+    if (caja.value.length >= 1) {
+
+        //-- Configurar la petición
+        m.open("GET", "/productos?param1=" + caja.value, true);
+
+        //-- Enviar la petición!
+        m.send();
+
+    } else {
+        display1.innerHTML = "";
+    }
 }
 ```
+El resumen de este cliente es que recibe en tiempo real lo que se escriba en la caja de búsqueda y si el nombre de algún producto coincide con lo escrito, se añadirá debajo de la caja de búsqueda un pequeño div con el nombre del producto coincidente y su enlace a la página del detalle.
 
-La otra implementación destacada desde la parte de front se sitúa dentro de las páginas de detalle de los productos (que son todas iguales con los datos relativos a cada producto). En concreto hemos implementado un carrusel con las imágenes del producto, en el que se puede pinchar para ver distintas imágenes del producto elegido. El código html es el siguiente:
+Otro hecho importante implementado en esta práctica es el uso de formularios en varias partes de la aplicación. Aquí mostramos el ejemplo de uno de ellos:
 ```html
-                <div class="slide-inner">
-                    <input class="slide-open" type="radio" id="slide-1" name="slide" aria-hidden="true" hidden="" checked="checked">
-                    <div class="slide-item">
-                        <img src="../product_images/virus.jpg">
-                    </div>
-                    <input class="slide-open" type="radio" id="slide-2" name="slide" aria-hidden="true" hidden="">
-                    <div class="slide-item">
-                        <img src="../product_images/virus-back.png">
-                    </div>
-                    <label for="slide-2" class="slide-control prev control-1">‹</label>
-                    <label for="slide-2" class="slide-control next control-1">›</label>
-                    <label for="slide-1" class="slide-control prev control-2">‹</label>
-                    <label for="slide-1" class="slide-control next control-2">›</label>
-                    <ol class="slide-indicador">
-                        <li>
-                            <label for="slide-1" class="slide-circulo">•</label>
-                        </li>
-                        <li>
-                            <label for="slide-2" class="slide-circulo">•</label>
-                        </li>
-                    </ol>
-                </div>
+    <form action="/procesar" method="get" class="form">
+        Nombre de usuario:
+        <input type="text" name="name" />
+        <p></p>
+        Contraseña:
+        <input type="text" name="password" />
+        <p></p>
+        <input type="submit" value="Iniciar Sesión" />
+    </form>
 ```
-Nos fijamos en como hemos dotado a cada imagen con un cierto id, al cual se llamará cuando pulsemos en las flechas para pasar a la imagen previa o siguiente y a los puntitos que se meustran la parte inferior del navegador. Esta lógica nos consigue un efecto muy 
-interesante y dota a la tienda de un aspecto muy profesional.
-El resto del contenido de las páginas estáticas y de estilos son meramente subjetivos para adaptar la interfaz de la tienda 
-a un estilo sencillo y agradable para el usuario.
+Usamos el método get y la url de procesamiento será */procesar*, a la cual se envían 2 parámetros que son name y password.
 
 ## Back
 
-La parte de back o servidor se compone únicamente de un fichero, el **tienda.js**.
-Primero cargamos las dependencias:
-```javascript
-const http = require('http');
-const fs = require('fs');
-const PORT = 9000 // Puerto donde escuchamos 
-```
-Y a continuación creamos un servidor que atenderá las llamadas que se le hagan:
-
-```javascript
-const server = http.createServer((req, res) => {
-
-    console.log("Petición recibida!");
-    const myURL = new URL(req.url, 'http://' + req.headers['host']);
-    console.log("URL solicitada: " + myURL.pathname);
-
-    let page = '' //-- Página que queremos cargar
-    if (myURL.pathname == "/") { //-- Cuando lanzamos nuestra página web
-        page = './home.html'
-    } else if (myURL.pathname == "/ls") { // Listado con todos los ficheros de la practica
-        page = './ls.html'
-    } else { // -- En cualquier otro caso
-        page = '.' + myURL.pathname;
-    }
-
-    console.log("Página solicitada: " + page)
-
-    content = page.split(".").pop()
-    console.log("Contenido de la página: " + content);
-
-    fs.readFile(page, (err, data) => {
-        let code = 200;
-        let code_msg = "OK";
-        let content_type = "text/html";
-
-        if (err) { // Mostramos la página de error
-            console.log('ha habido error')
-            var HOME_HTML = fs.readFileSync('./error.html', 'utf-8');
-            res.statusCode = 404;
-            res.statusMessage = "Ha habido un error";
-            res.setHeader('Content-Type', "text/html");
-            res.write(HOME_HTML);
-            return res.end();
-        }
-        switch (content) {
-            case 'html':
-                content_type = "text/html";
-            case 'css':
-                content_type = "text/css";
-            default:
-                content_type = content;
-        }
-        res.statusCode = code;
-        res.statusMessage = code_msg;
-        res.setHeader('Content-Type', content_type);
-        res.write(data);
-        res.end();
-    });
-
-});
-```
-Lo que hacemos cuando recibimos una petición es cargar la url solicitada y en una primera instancia  
-verificamos si se trata de la página principal, el listado o cualquier otro contenido solicitado.
-Ahora distinguiremos diferentes situaciones en función del contenido que se haya solicitado. Por 
-defecto ofreceremos un contenido tipo *text/html* con un code *200*, aunque este código cambiará en caso de no  
-encontrar la página solicitada por el usuario, al escribir una url incorrecta por ejemplo, momento en el cual  
-se mostrará una página de error. Por último debemos controlar si el contenido a mostrar es tipo html, css, imagen, etc.
-Esto se consigue con el método split que recorta el string por un caacter en concreto, en nuestro caso el '.' 
-y nos quedamos con la última parte haciendo un *.pop()* que será la que nos indique el tipo de contenido deseado.
-
-Ya solo queda lanzar el servidor:  
-```javascript
-server.listen(PORT);
-```
 # Manual de usuario
 Hola comprador con buen gusto! A continuación le vamos a explicar las claves para poder acceder a la tienda con lo último en juegos de mesa. Solo tendrá que seguir los siguientes pasos:
 1. Descarga el repositorio correspondiente a la carpeta de tienda.
