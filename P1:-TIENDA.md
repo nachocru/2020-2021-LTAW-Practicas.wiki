@@ -205,27 +205,17 @@ Ya solo queda lanzar el servidor:
 server.listen(PORT);
 ```
 # Manual de usuario
-Bienvenid@ cibernauta, a continuación deberá seguir los siguientes pasos para poder chatear!
-1. En primer lugar descarga el repositorio correspondiente a este chat.
-2. Para poder ejecutar el programa, necesitará instalar los módulos necesarios de los que depende.  
-Para ello ejecute *npm install* en una terminal dentro del repositorio del chat.
-3. Ya tiene todo listo para ejecutar el programa, ahora escriba npm start y se lanzará el servidor del chat.
-4. Para acceder al chat, abra un navegador y escriba *localhost:9000* o bien *127.0.0.1:9000*.
-5. Se le mostrará su pantalla de acceso al chat, para poder entrar deberá seleccionar un nombre de usuario con  
-el que se le reconocerá en el chat y un color para personalizar los mensajes de su chat. 
-Es importante que el nombre de los colores se escriban en inglés, ya sabes, este chat no tiene fronteras ;)
-6. Cuando pulsas en el botón accederás al chat, en él se te mostrará un mensaje de bienvenida y se te avisará cuando un usuario  
-nuevo se conecte o alguno existente se desconecte.
-7. Ahora ya puedes escribir y enviar mensajes!! Ya sea pulsando en enter o bien pulsando en el botón de enviar.
-8. Hay algunos comandos especiales a la hora de escribir en el chat:
-  - /help, te mostrará los comandos especiales disponibles.
-  - /list, e mostrará el número de usuarios que hay en el chat.
-  - /hello, el chat te devolverá el saludo.
-  - /date, se te mostrará la fecha y hra actuales.
-9. Puedes iniciar tantas sesiones como quieras en distintas pestañas de navegador. De esta manera muchos usuarios se podrán
-comunicar entre si!!
+Hola comprador con buen gusto! A continuación le vamos a explicar las claves para poder acceder a la tienda con lo último en juegos de mesa. Solo tendrá que seguir los siguientes pasos:
+1. Descarga el repositorio correspondiente a la carpeta de tienda.
+2. Una vez descargada, abra un terminal en dicha carpeta o bien abriendo el proyecto desde el **Visual Studio Code**
+3. Ejecute el siguiente comando: *node tienda.js*. Esto lanzará el servidor de la tienda que ya estará lista para su navegación.
+4. Abra un navegador y escriba *localhost:9000* o bien *127.0.0.1:9000*.
+5. Ya está dentro de la tienda!! Ahora siéntase libre de navegar y ver los productos tan interesantes que tenemos. Procedemos a explicarle el funcionamiento de las siferentes pantalllas:
+  - **Pantalla princial:** En esta pantalla verá todos los productos disponibles en la tienda. Si pasa el ratón sobre la tarjeta de cualquier producto verá cómo esta se gira, mostrando otra imagen del juego en cuestión y un enlace para saber más acerca del producto.
+  - **Pantalla de producto:** Pincando en los enlaces de los productos accederá a la página del producto en cuesión. Aquí encontrará en primer lugar un carrusel de fotos que puede pasar pinchando en las flechas o bien en los puntitos inferiores. A continuación verá una ficha técnica con información sobre el producto seleccionado y por último un botón que le permite regresar a la pantalla inicial.
+  - **Pantalla de listado: ** Si usted escribe en la url *localhost:9000/ls* se le mostrará una pantalla con el listado de todos los ficheros disponibles en esta práctica, ya sean ficheros html, css o imágenes propiamente dichas. Pulsando sobre cualquiera de ellos le llevará al contenido solicitado.
+  - **Pantalla de error: **Si decides escribir una url que no exista dentro del proyecto (que no sea ninguna de las mostradas en el apartado del listado) se te redit¡rigirá a esta pantalla de error personalizada.
 
 # Mejoras
 Como mejoras para esta práctica se han añadido las siguientes:
-- Posibilidad de identificar a los usuarios con un nombre de usuario.
-- Posibilidad de personalizar el color de los mensajes del chat de cada usuario.
+- Listado con todos los ficheros disponibles en la práctica.
