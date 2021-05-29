@@ -12,22 +12,20 @@ En esta wiki explicaremos cómo usar e implementar una tienda con node.js.
 
 # Documentación técnica
 
-Dentro de esta práctica se encuentran varias carpetas, de las cuales la única que nos interesa  
-es la de chat, ya que las otras corresponden con ejercicios de sesiones de laboratorio. 
+Dentro de esta práctica encontramos varias carpetas, de las cuales la única que nos interesa  
+es la de tienda, ya que las otras corresponden con ejercicios de sesiones de laboratorio. 
 
 Dentro de esta carpeta nos encontramos los siguientes archivos:
 
-* **gitignore**: *Fichero que omite que se suban los módulos de node*  
-* **chat-server.js**: *Seervidor de nuestro chat*   
-* **package-loock.json**: *Con las dependencias del programa* 
-* **package.json**: *Con la información del proyecto*
-* **public**: *Carpeta con los ficheros estáticos*
-  * **background.png**: *Imagen de fondo del chat*
-  * **chat-client.js**: *Cliente js que atenderá las peticiones de los usuarios*
-  * **chat.html**: *Página estática de nuestro chat*
-  * **chat.css**: *Página de estilo de nuestro chat*
-  * **home.html**: *Página estática de nuestra pantalla de inicio*
-  * **home.css**: *Página de estilo de nuestra pantalla de inicio*
+* **home.html**: *Página estática de nuestra pantalla de inicio en la tienda*  
+* **error.html**: *Página estática de nuestra pantalla de error*   
+* **ls.html**: *Página estática de nuestra pantalla de listado* 
+* **styles**: *Carpeta con todos los ficheros de estilos*
+  * **error.css**
+  * **home.css**
+  * **product-detail.css**
+* **product_images**: *Carpeta con todas las fotos usadas en la práctica*
+* **product_details.html**: *Carpeta con todas las páginas estáticas de los productos*
 
 Vamos a dividir la explicación de la parte técnica entre front y back:
 
