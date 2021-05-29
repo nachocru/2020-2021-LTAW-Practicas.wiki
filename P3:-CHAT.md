@@ -240,5 +240,27 @@ con io.send. De igual forma, cuando un usario se desconecta, realizamos los mism
 Entraremos en socket.on cuando se reciba un mensaje, y tras quitarle la parte inicial correspondiente al nombre  
 del usario mediante un split, comprobaremos si se trata de un mensaje o un comando que empieza por /. Si se trata  
 de un mensaje normal, se reenvía a todos los usarios para que lo vean, pero si se trata de un comando especial  
-solo se le enseñará al usuario que lo ha solicitado.
+solo se le enseñará al usuario que lo ha solicitado. Para el comando especial */date* hemos utilizado el método de javascript  
+getDate para obtener la fecha actual, que se guardará en un formato Date. Posteriormente le iremos dando el formato que nos  
+interesa extrayendo el mes, día, año, etc.
 
+# Manual de usuario
+Bienvenid@ cibernauta, a continuación deberá seguir los siguientes pasos para poder chatear!
+1. En primer lugar descarga el repositorio correspondiente a este chat.
+2. Para poder ejecutar el programa, necesitará instalar los módulos necesarios de los que depende.  
+Para ello ejecute *npm install* en una terminal dentro del repositorio del chat.
+3. Ya tiene todo listo para ejecutar el programa, ahora escriba npm start y se lanzará el servidor del chat.
+4. Para acceder al chat, abra un navegador y escriba *localhost:9000* o bien *127.0.0.1:9000*.
+5. Se le mostrará su pantalla de acceso al chat, para poder entrar deberá seleccionar un nombre de usuario con  
+el que se le reconocerá en el chat y un color para personalizar los mensajes de su chat. 
+Es importante que el nombre de los colores se escriban en inglés, ya sabes, este chat no tiene fronteras ;)
+6. Cuando pulsas en el botón accederás al chat, en él se te mostrará un mensaje de bienvenida y se te avisará cuando un usuario  
+nuevo se conecte o alguno existente se desconecte.
+7. Ahora ya puedes escribir y enviar mensajes!! Ya sea pulsando en enter o bien pulsando en el botón de enviar.
+8. Hay algunos comandos especiales a la hora de escribir en el chat:
+  - /help, te mostrará los comandos especiales disponibles.
+  - /list, e mostrará el número de usuarios que hay en el chat.
+  - /hello, el chat te devolverá el saludo.
+  - /date, se te mostrará la fecha y hra actuales.
+9. Puedes iniciar tantas sesiones como quieras en distintas pestañas de navegador. De esta manera muchos usuarios se podrán  
+comunicar entre si!!
