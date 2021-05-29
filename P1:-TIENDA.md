@@ -31,114 +31,105 @@ Vamos a dividir la explicación de la parte técnica entre front y back:
 
 ## Front
 
-Inicialmente tenemos la página de inicio llamada **home.html**, que será la que se cargue al escribir en el  
-navegador la dirección de nuestro localhost seguido del puerto donde escucha el servidor.
-
-Esta será una página normal html cuyos estilos están definidos en el fichero **home.css** también en la carpeta public  
-mediante ```<link rel="stylesheet" href="home.css">```
-
-Dentro del body de este fichero, lo que tenemos principalmente es un formulario para que el usuario introduzca  
-el nombre de usuario con el que quiere acceder al chat y el color con el que quiera visualizar sus mensajes.
-
-El formulario lo obtenemos mediante el código:
+Para la parte del front hemos hecho uso principalmente de páginas html con sus respectivos ficheros css.
+En la *head* de cada fichero html deberemos poner algo así:
 ```html
-        <form action="/procesar" method="get" class="form">
-            Nombre de usuario:
-            <input type="text" name="name" />
-            <p></p>
-            Color (yellow, green, blue, red... black default)
-            <input type="text" name="color" />
-            <p></p>
-            <input type="submit" value="Entrar al chat" />
-        </form>
+<head>
+    <meta charset="utf-8">
+    <title>La tienda de Nacho</title>
+    <link rel="stylesheet" href="styles/home.css">
+</head>
 ```
-donde /procesar será la url de procesamiento que recibirá el servidor y de la cual extraerá los campos name y color  
-definidos con inputs.
-
-Aparte de la página de inicio, nos encontramos con la página del chat en si, contenida en el fichero **chat.html**.  
-En este fichero **html** tenemos identificada su hoja de estilos en el fichero **chat.css** que definimos con:
-```<link rel="stylesheet" href="chat.css">```  
-Aparte, como en esta pantalla vamos a haceer uso de *websockets* y de un *cliente* que nos gestionará el envío  
-y recepción de mensajes debemos añadir lo siguiente:
+Esto indica que se trata de un fichero codificado en utf-8, el título de la página y su fichero de estilos.
+Las diferentes páginas estáticas se han realizado con el típico formato de contenedores anidados, pero  
+hemos implementado 2 funciones que dotan a la práctica de un aspecto visual muy logrado.
+El primero de ellos se encuentra dentro de la página de inicio: **hhome.html**. Cada uno de los productos  
+mostrados en la tienda están contenidos en una card como la siguiente:
 ```html
-    <!-- Cargar la biblioteca Socket.IO. Nos la debe entregar el servidor -->
-    <script src="/socket.io/socket.io.js"></script>
+            <div class="viewport" href="product_details.html/catan-detail.html">
+                <div class="flip-card">
+                    <div class="card-front">
+                        <p>Catán<br> 36,99 €
+                        </p>
+                        <img class="product_img" src="product_images/catan.jpg">
+                    </div>
+                    <div class="card-back">
+                        <a class="card-link" href="product_details.html/catan-detail.html">Saber más...</a>
+                        <img class="product_img" src="product_images/catan-back.jpeg">
+                    </div>
+                </div>
+            </div>
 
-    <!-- Cliente que usa los Sockets.io-->
-    <script src="chat-client.js" defer></script>
-```  
-Dentro del cuerpo de este fichero nos encontramos el contenedor del chat:
-```html
-   <div class="content">
-
-        <div class="title">
-            <h2>Welcome to the chat</h2>
-        </div>
-
-        <div class="chat">
-            <h3>Mensajes recibidos</h3>
-            <div class="messages" id="display"></div>
-            <input class="input" type="text" placeholder="Escribe aquí los mensajes..." autocomplete="off" id="msg_entry">
-            <button>Enviar</button>
-        </div>
-    </div>
+            <div class="viewport">
+                <div class="flip-card">
+                    <div class="card-front">
+                        <p>Zombicide<br> 89,99 €
+                        </p>
+                        <img class="product_img" src="product_images/zombicide.png">
+                    </div>
+                    <div class="card-back">
+                        <a class="card-link" href="product_details.html/zombicide-detail.html">Saber más...</a>
+                        <img class="product_img" src="product_images/zombicide-back.png">
+                    </div>
+                </div>
+            </div>
 ```
-El contenedor de los mensajes del chat, comprendido en la clase div.messages tiene el siguiente estilo:
+Esto divide a las tarjetas en 2 partes. 
+ - Una parte frontal que estará activa or defecto.
+ - Una parte frontal que estará activa cuando el ratón pase sobre la tarjeta.
+
+La transición entre una y otra la conseguimos por medio de las siguientes clases, que incluirán una animación  
+como si la carta estuviera rotando:
 ```css
-div.messages {
-    background-color: lightblue;
-    height: 350px;
-    overflow-y: scroll;
-    padding-top: 20px;
-    border-radius: 20px;
+.flip-card .card-back {
+    -moz-transform: rotateY(-180deg);
+    -webkit-transform: rotateY(-180deg);
+    transform: rotateY(-180deg);
+    z-index: 800;
+}
+.flip-card:hover .card-front {
+    -moz-transform: rotateY(180deg);
+    -ms-transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+    -moz-transform: perspective(300) rotateY(180deg);
+    -webkit-transform: perspective(300) rotateY(180deg);
+    transform: perspective(300) rotateY(180deg);
 }
 ```
-Con el parámetro *overflow-y: scroll* conseguimos que se produzca un scroll en los mensajes cuando  
-el tamaño supera la altura del contenedor de los mensajes.
 
-Por último vamos a comentar el fichero **chat-client.js**, que será el cliente que nos gestione el envío y  
-recepción de mensajes. 
-En primer lugar este fichero obtiene los elementos donde se escriben los mensajes y donde se van a mostrar en el chat  
-para darles un tratamiento posteriormente. A continuación se crea el websocket para establecer la conexión con el servidor.
-```javascript
-//-- Elementos del interfaz
-const display = document.getElementById("display");
-const msg_entry = document.getElementById("msg_entry");
-
-//-- Crear un websocket. Se establece la conexión con el servidor
-const socket = io();
+La otra implementación destacada desde la parte de front se sitúa dentro de las páginas de detalle de los productos  
+(que son todas iguales con los datos relativos a cada producto).
+En concreto hemos implementado un carrusel con las imágenes del producto, en el que se puede pinchar para ver  
+distintas imágenes del producto elegido. El código html es el siguiente:
+```html
+                <div class="slide-inner">
+                    <input class="slide-open" type="radio" id="slide-1" name="slide" aria-hidden="true" hidden="" checked="checked">
+                    <div class="slide-item">
+                        <img src="../product_images/virus.jpg">
+                    </div>
+                    <input class="slide-open" type="radio" id="slide-2" name="slide" aria-hidden="true" hidden="">
+                    <div class="slide-item">
+                        <img src="../product_images/virus-back.png">
+                    </div>
+                    <label for="slide-2" class="slide-control prev control-1">‹</label>
+                    <label for="slide-2" class="slide-control next control-1">›</label>
+                    <label for="slide-1" class="slide-control prev control-2">‹</label>
+                    <label for="slide-1" class="slide-control next control-2">›</label>
+                    <ol class="slide-indicador">
+                        <li>
+                            <label for="slide-1" class="slide-circulo">•</label>
+                        </li>
+                        <li>
+                            <label for="slide-2" class="slide-circulo">•</label>
+                        </li>
+                    </ol>
+                </div>
 ```
-
-Cuando le damos al botón de enviar un mensaje o pulsamos enter, el cliente entrará en esta función:
-```javascript
-msg_entry.onchange = () => {
-    // Obtenemos el nombre del usuario
-    let params = window.location.search;
-    let urlParams = new URLSearchParams(params);
-    let name = urlParams.get('name');
-    // Si contiene algún valor
-    if (msg_entry.value)
-        socket.send(name + ': ' + msg_entry.value); // Mandamos el mensaje junto con el nombre de usuario
-    msg_entry.value = "";
-}
-```
-Lo primero que hacemos será obtener de la url del navegador el nombre que el usuario ha elegido en el formulario inicial,  
-para mandárselo al servidor junto con el mensaje mediante el *socket.send* (siempre y cuando este mensaje no esté vacío).  
-Por otro lado, cuando se recibe un mensaje por parte del servidor, entraremos en la siguiente función:
-```javascript
-socket.on("message", (msg) => {
-    // Recibimos mensaje del servidor
-    // Obtenemos el color que ha elegido el usuario para su chat
-    let params = window.location.search;
-    let urlParams = new URLSearchParams(params);
-    let color = urlParams.get('color');
-    // Mostramos el mensaje en el chat
-    display.innerHTML += '<p style="color:' + color + '" class="messages">' + '> ' + msg + '</p>';
-});
-```
-Al igual que antes, primero obtenemos de la url el parámetro color para pintar los mensajes en su chat personalizado  
-del color que haya seleccionado en el formulario. Por último añadimos en el display que habíamos obtenido del  
-fichero html previamente el mensaje que nos devuelve el servidor, con el color indicado,
+Nos fijamos en como hemos dotado a cada imagen con un cierto id, al cual se llamará cuando pulsemos en las flechas para pasar a la imagen previa o siguiente y a los puntitos que se meustran la parte inferior del navegador. Esta lógica nos consigue un efecto muy  
+interesante y dota a la tienda de un aspecto muy profesional.
+El resto del contenido de las páginas estáticas y de estilos son meramente subjetivos para adaptar la interfaz de la tienda  
+a un estilo sencillo y agradable para el usuario.
 
 ## Back
 
