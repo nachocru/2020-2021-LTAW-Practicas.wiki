@@ -329,7 +329,33 @@ function setProductData(name) {
 }
 ```
 Además distinguimos si tiene stock para añadirlo al carrito o si no quedan unidades.
+ - **Modificación del fichero de la base de datos:** Cuando se tramita un pedido o disminuyamos el stock de algún producto podremos modificar el contenido del fichero de la base de datos mediante el siguiente fragmento de código:
+```javascript
+if (carrito) {
+            product_carrito.forEach((element, index) => {
+                if (element.quantity != 0) {
+                    tienda["orders"].push({
+                        "user": user,
+                        "direction": direction,
+                        "card": card,
+                        "products": [{
+                            "name": element.name,
+                            "quantity": element.quantity
+                        }]
+                    })
+                }
+            })
+        }
+        //-- Añadimos esta info al fichero json
+        //-- Modificar el nombre del producto 2
 
+
+        //-- Convertir la variable a cadena JSON
+        let myJSON = JSON.stringify(tienda);
+
+        //-- Guardarla en el fichero destino
+        fs.writeFileSync(FICHERO_JSON, myJSON);
+```
 # Manual de usuario
 Saludos telecomprador. ¿Estás preparado para completar tu pedido en los mejores juegos de mesa? Pues sólo tendrás que seguir los siguientes pasos:
 1. Descarga el repositorio correspondiente a la carpeta de tienda.
@@ -344,4 +370,7 @@ Saludos telecomprador. ¿Estás preparado para completar tu pedido en los mejore
 
 # Mejoras
 Como mejoras para esta práctica se han añadido las siguientes:
-- Listado con todos los ficheros disponibles en la 
+- Verificación de usuario y contraseña al hacer loggin
+- Contenido de las páginas ofrecido de forma dinámica
+- Control de stock de los productos
+- Posibilidad de terminar un pedido y realizar otro reseteando la cookie del carrito
