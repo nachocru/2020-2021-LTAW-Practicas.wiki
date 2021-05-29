@@ -33,15 +33,77 @@ Vamos a dividir la explicación de la parte técnica entre front y back:
 
 ## Front
 
-Inicialmente tenemos la página de inicio llamada home.html, que será la que se cargue al escribir en el  
+Inicialmente tenemos la página de inicio llamada **home.html**, que será la que se cargue al escribir en el  
 navegador la dirección de nuestro localhost seguido del puerto donde escucha el servidor.
 
-Esta será una página normal html cuyos estilos están definidos en el fichero home.css también en la carpeta public  
-mediante ``` <link rel="stylesheet" href="home.css"> ```
+Esta será una página normal html cuyos estilos están definidos en el fichero **home.css** también en la carpeta public  
+mediante ```html 
+<link rel="stylesheet" href="home.css"> 
+```
 
+Dentro del body de este fichero, lo que tenemos principalmente es un formulario para que el usuario introduzca  
+el nombre de usuario con el que quiere acceder al chat y el color con el que quiera visualizar sus mensajes.
+
+El formulario lo obtenemos mediante el código:
+```html
+        <form action="/procesar" method="get" class="form">
+            Nombre de usuario:
+            <input type="text" name="name" />
+            <p></p>
+            Color (yellow, green, blue, red... black default)
+            <input type="text" name="color" />
+            <p></p>
+            <input type="submit" value="Entrar al chat" />
+        </form>
+```
+donde /procesar será la url de procesamiento que recibirá el servidor y de la cual extraerá los campos name y color  
+definidos con inputs.
+
+Aparte de la página de inicio, nos encontramos con la página del chat en si, contenida en el fichero **chat.html**.  
+En este fichero **html** tenemos identificada su hoja de estilos en el fichero **chat.css** que definimos con:
+```<link rel="stylesheet" href="chat.css">```  
+Aparte, como en esta pantalla vamos a haceer uso de *websockets* y de un *cliente* que nos gestionará el envío  
+y recepción de mensajes debemos añadir lo siguiente:
+```html
+    <!-- Cargar la biblioteca Socket.IO. Nos la debe entregar el servidor -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Cliente que usa los Sockets.io-->
+    <script src="chat-client.js" defer></script>
+```  
+Dentro del cuerpo de este fichero nos encontramos el contenedor del chat:
+```html
+   <div class="content">
+
+        <div class="title">
+            <h2>Welcome to the chat</h2>
+        </div>
+
+        <div class="chat">
+            <h3>Mensajes recibidos</h3>
+            <div class="messages" id="display"></div>
+            <input class="input" type="text" placeholder="Escribe aquí los mensajes..." autocomplete="off" id="msg_entry">
+            <button>Enviar</button>
+        </div>
+    </div>
+```
+El contenedor de los mensajes del chat, comprendido en la clase div.messages tiene el siguiente estilo:
+```css
+div.messages {
+    background-color: lightblue;
+    height: 350px;
+    overflow-y: scroll;
+    padding-top: 20px;
+    border-radius: 20px;
+}
+```
+Con el parámetro *overflow-y: scroll* conseguimos que se produzca un scroll en los mensajes cuando  
+el tamaño supera la altura del contenedor de los mensajes.
+
+Por último vamos a comentar el fichero 
 
 ### Formación
-* **Bachillerato de ciencias** *2015-2017*  
+* **Bachillerato de ciencias** *20iante el código 15-2017*  
 * **Estudiante de ISAM** *2017-act*  
 * **Curso monitor de ocio y tiempo libre** *2017* o 
 
