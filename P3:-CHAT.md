@@ -37,9 +37,7 @@ Inicialmente tenemos la página de inicio llamada **home.html**, que será la qu
 navegador la dirección de nuestro localhost seguido del puerto donde escucha el servidor.
 
 Esta será una página normal html cuyos estilos están definidos en el fichero **home.css** también en la carpeta public  
-mediante ```html 
-<link rel="stylesheet" href="home.css"> 
-```
+mediante ```<link rel="stylesheet" href="home.css">```
 
 Dentro del body de este fichero, lo que tenemos principalmente es un formulario para que el usuario introduzca  
 el nombre de usuario con el que quiere acceder al chat y el color con el que quiera visualizar sus mensajes.
@@ -100,73 +98,147 @@ div.messages {
 Con el parámetro *overflow-y: scroll* conseguimos que se produzca un scroll en los mensajes cuando  
 el tamaño supera la altura del contenedor de los mensajes.
 
-Por último vamos a comentar el fichero 
+Por último vamos a comentar el fichero **chat-client.js**, que será el cliente que nos gestione el envío y  
+recepción de mensajes. 
+En primer lugar este fichero obtiene los elementos donde se escriben los mensajes y donde se van a mostrar en el chat  
+para darles un tratamiento posteriormente. A continuación se crea el websocket para establecer la conexión con el servidor.
+```javascript
+//-- Elementos del interfaz
+const display = document.getElementById("display");
+const msg_entry = document.getElementById("msg_entry");
 
-### Formación
-* **Bachillerato de ciencias** *20iante el código 15-2017*  
-* **Estudiante de ISAM** *2017-act*  
-* **Curso monitor de ocio y tiempo libre** *2017* o 
+//-- Crear un websocket. Se establece la conexión con el servidor
+const socket = io();
+```
 
-### Experiencia laboral
-* **Monitor de ocio y tiempo libre** *2018-act*  
-* **Desarrollador web en Armadillo Amarillo** *2020-act*  
+Cuando le damos al botón de enviar un mensaje o pulsamos enter, el cliente entrará en esta función:
+```javascript
+msg_entry.onchange = () => {
+    // Obtenemos el nombre del usuario
+    let params = window.location.search;
+    let urlParams = new URLSearchParams(params);
+    let name = urlParams.get('name');
+    // Si contiene algún valor
+    if (msg_entry.value)
+        socket.send(name + ': ' + msg_entry.value); // Mandamos el mensaje junto con el nombre de usuario
+    msg_entry.value = "";
+}
+```
+Lo primero que hacemos será obtener de la url del navegador el nombre que el usuario ha elegido en el formulario inicial,  
+para mandárselo al servidor junto con el mensaje mediante el *socket.send* (siempre y cuando este mensaje no esté vacío).  
+Por otro lado, cuando se recibe un mensaje por parte del servidor, entraremos en la siguiente función:
+```javascript
+socket.on("message", (msg) => {
+    // Recibimos mensaje del servidor
+    // Obtenemos el color que ha elegido el usuario para su chat
+    let params = window.location.search;
+    let urlParams = new URLSearchParams(params);
+    let color = urlParams.get('color');
+    // Mostramos el mensaje en el chat
+    display.innerHTML += '<p style="color:' + color + '" class="messages">' + '> ' + msg + '</p>';
+});
+```
+Al igual que antes, primero obtenemos de la url el parámetro color para pintar los mensajes en su chat personalizado  
+del color que haya seleccionado en el formulario. Por último añadimos en el display que habíamos obtenido del  
+fichero html previamente el mensaje que nos devuelve el servidor, con el color indicado,
 
-### Aficiones
+## Back
 
-| Afición | Nivel de obsesión |
-|-------|------|
-|   Música   |   70/100  |
-|   Escape room   |   80/100 |
-|   Juegos de mesa  |   10000/100 |
+La parte de back o servidor se compone únicamente de un fichero, el **chat-server.js**.
+Lo primero que debemos hacer es cargar las dependencias, definir una variable para el conteo de usuarios conectados,  
+definir el puerto donde escuchará el servidor, crear la aplicación web, el servidor y el servidor de websockets:
+```javascript
+//-- Cargar las dependencias
+const socket = require('socket.io');
+const http = require('http');
+const express = require('express');
+const colors = require('colors');
+const fs = require('fs');
 
-### Soft skills
-1. Proactividad
-2. Trabajo en equipo
-3. Innovación
-4. Creatividad
+var users = 0; // Contador con el número de usuarios conectados al chat
 
-### Hard skills
-| Programa | Nivel de manejo | "Horas de vuelo" | Número de aplicaciones realizadas|
-|-------|------|------|------|
-|   Ionic   |   Alto  |   100 |  2  |
-|   Kotlin   |   Medio |   50  |  1   |
-|   Javascript  |   Muy alto |  200  |  3 |
+const PUERTO = 9000; // Puerto donde escuchamos
 
-### Redes sociales
-[Canal de youtube](https://www.youtube.com/channel/UCLuhN7xFNDnYfAtoUunxCcg)  
-[Instagram](https://www.instagram.com/callatenacho/)   
-![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/canal_youtube.png)  
- 
+//-- Crear una nueva aplciacion web
+const app = express();
 
-# Descripción técnica del equipo
+//-- Crear un servidor, asosiaco a la App de express
+const server = http.Server(app);
 
-* **Portátil Lenovo Ideapad 330**
+//-- Crear el servidor de websockets, asociado al servidor http
+const io = socket(server);
+```
+Nuestro punto de entada a la aplicación nos redirigirá a la pantalla de home:
+```javascript
+app.get('/', (req, res) => {
+    res.send(fs.readFileSync('./public/home.html', 'utf-8'));
+});
+```
+Y cuando se reciba la url de procesamiento nos llevará a la sala del chat, donde se realizará la conexión de los websockets:
+```javascript
+app.get('/procesar', (req, res) => {
+    res.send(fs.readFileSync('./public/chat.html', 'utf-8'));
+});
+```
+Por último vamos a analizar la función principal de recepción de mensajes por parte del servidor:
+```javascript
+io.on('connect', (socket) => {
 
-| Carácterística | - |
-|-------|------|
-|   Tamaño de pantalla   |   15.6"  |
-|   Capacidad de disco duro   |   128GB |
-|   Memoria Ram  |  8GB |
-|   Procesador  |  Intel Core i5 |
- 
-* **Ratón logitech B100**
-* **Tablet Samsung Galaxy Tab**
+    users += 1;
 
-| Carácterística | - |
-|-------|------|
-|   Tamaño de pantalla   |   10.1"  |
-|   Memoria  |   32GB |
-|   Color  |  Negro |
+    console.log('** NUEVA CONEXIÓN **'.yellow);
+    io.send('Nuevo usuario conectado');
+    socket.send('Bienvenid@ al chat de Nacho :)');
+    //-- Evento de desconexión
+    socket.on('disconnect', function() {
+        users -= 1;
+        console.log('** CONEXIÓN TERMINADA **'.yellow);
+        io.send('Usuario desconectado');
+    });
 
-* **Visual Studio code**
-* **Node Js**
+    //-- Mensaje recibido
+    socket.on("message", (msg) => {
+        // -- Comprobamos si es un comando
+        if (msg.split(': ')[1].startsWith('/')) {
+            switch (msg.split(': ')[1]) {
+                case '/help':
+                    socket.send('Estos son los comandos disponibles en la sala de chat:<br> /help: Donde se encuentra ahora, se muestra un menú con las posibles opciones del chat.<br> /list: Se mostrará el número de usuarios conectados al chat.<br> /hello: El chat le devolverá el saludo.<br> /date: Se mostrará la fecha actual.' + users);
+                    break;
+                case '/list':
+                    socket.send('Usuarios conectados: ' + users);
+                    break;
+                case '/hello':
+                    socket.send('Hola! Espero que estés teniendo una agradable conversación!');
+                    break;
+                case '/date':
+                    var currentdate = new Date();
+                    var datetime = "Hoy es " + currentdate.getDate() + "/" +
+                        (currentdate.getMonth() + 1) + "/" +
+                        currentdate.getFullYear() + " y son las " +
+                        currentdate.getHours() + ":" +
+                        currentdate.getMinutes() + ":" +
+                        currentdate.getSeconds();
+                    socket.send(datetime);
+                    break;
+                default:
+                    // No hacer nada, tampoco se reenvía el mensaje.
+                    break;
+            }
+        } else {
+            console.log("Mensaje Recibido!: " + msg.blue);
+            //-- Reenviarlo a todos los clientes conectados
+            io.send(msg);
+        }
 
+    });
 
-# Enlaces
-[Asinatura LTAW en abierto](https://github.com/myTeachingURJC/2020-2021-LTAW/wiki)
+});
+```
+Cuando se produce una nueva conexión *(io.on)* se aumenta la variable de usuarios conectados en 1, se le envía  
+un mensaje de saludo a ese usuario con *socket.send* y se avisa a todos los usarios de que hay uno nuevo conectado  
+con io.send. De igual forma, cuando un usario se desconecta, realizamos los mismos pasos a la inversa.
+Entraremos en socket.on cuando se reciba un mensaje, y tras quitarle la parte inicial correspondiente al nombre  
+del usario mediante un split, comprobaremos si se trata de un mensaje o un comando que empieza por /. Si se trata  
+de un mensaje normal, se reenvía a todos los usarios para que lo vean, pero si se trata de un comando especial  
+solo se le enseñará al usuario que lo ha solicitado.
 
-[Documentación nodeJS](https://nodejs.org/es/docs/)
-
-# Licencia
-
-![](https://github.com/nachocru/2020-2021-LTAW-Practicas/blob/main/P0/wiki/license.png)
