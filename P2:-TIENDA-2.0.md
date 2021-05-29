@@ -238,6 +238,98 @@ Usamos el método get y la url de procesamiento será */procesar*, a la cual se 
 
 ## Back
 
+La parte del back se encuentra en el fichero **tienda.js** y es bastante extenso y complejo de explicar.
+Vamos a hacer un resumen con las funcionalidades más importantes implementadas.
+- **Control para servir las diferentes páginas:** El servidor recibirá por parte del usuario las diferentes páginas cargadas y las tratará de una forma u otra para ofrecer su contenido al usuario. Este es un ejemplo de como se ejecuta un código u otro en función de la página solicitada:
+```javascript
+...
+else if (page == './zombicide-detail.html') {
+        let content = setProductData("Zombicide");
+        let content_type = "text/html";
+        //-- Enviar la respuesta
+        res.setHeader('Set-Cookie', "product=" + "Zombicide");
+        sendContent(res, content, content_type);
+    } else if (page == './catan-detail.html') {
+        let content = setProductData("Catan");
+        let content_type = "text/html";
+        //-- Enviar la respuesta
+        res.setHeader('Set-Cookie', "product=" + "Catan");
+        sendContent(res, content, content_type);
+    } else if (page == './virus-detail.html') {
+        let content = setProductData("Virus");
+        let content_type = "text/html";
+        //-- Enviar la respuesta
+        res.setHeader('Set-Cookie', "product=" + "Virus");
+        sendContent(res, content, content_type);
+...
+``` 
+- **Otención de parámetros de la base de datos:** Antes de lanzar nuestro servidor cargamos en distintos arrays los parámetros ue vamos a tratar en la aplicación, por ejemplo tendremos un array con los nombres de los productos, otro con los precios, otro con los usuarios, etc...
+```javascript
+var product_names = []; // Obtener del fichero json los nombres de los productos
+tienda["products"].forEach((element, index) => {
+    product_names.push(element["name"])
+});
+
+var product_prices = []; // Obtener del fichero json los precios de los productos
+tienda["products"].forEach((element, index) => {
+    product_prices.push(element["price"])
+});
+```
+- **Tratamiento de cookies:** Para identificar si un usario está o no logeado, para saber en qué producto estamos actualmente o para saber los productos añadidos al carrito haremos uso de cookies. Por un lado escribiremos las cookies con ```res.setHeader('Set-Cookie', "user=" + name);``` en el apartado deseado, y por otro lado definiremos tres funciones para obtener las cookies actuales cada vez que se entre a una nueva página. Este es el ejemplo de la función que obtiene la cookie del usuario:
+```javascript
+function get_user(req) {
+    //-- Leer la Cookie recibida
+    const cookie = req.headers.cookie;
+
+    //-- Hay cookie
+    if (cookie) {
+        //-- Obtener un array con todos los pares nombre-valor
+        let pares = cookie.split(";");
+        //-- Variable para guardar el usuario
+        let user;
+        //-- Recorrer todos los pares nombre-valor
+        pares.forEach((element, index) => {
+            //-- Obtener los nombres y valores por separado
+            let [nombre, valor] = element.split('=');
+            //-- Leer el usuario
+            //-- Solo si el nombre es 'user'
+            if (nombre.trim() === 'user') {
+                user = valor;
+            }
+        });
+        //-- Si la variable user no está asignada
+        //-- se devuelve null
+        return user || null;
+    }
+}
+```
+- **Servir información de manera dinámica:** Ahora tendremos una única página de producto a la que se le cargará la información necesaria cuando accedemos a un producto en concreto:
+```javascript
+function setProductData(name) {
+    var PRODUCT_DETAIL_HTML = fs.readFileSync('product-detail.html', 'utf-8');
+    let content;
+    let indice = product_names.indexOf(name);
+
+
+    // Reemplazamos todos los datos
+    content = PRODUCT_DETAIL_HTML.replace("PRODUCT_NAME", name);
+    content = content.replace("PRODUCT_TITLE", name);
+    content = content.replace("PRICE", product_prices[indice]);
+    content = content.replace("STOCK", product_stocks[indice]);
+    content = content.replace("PHOTO", product_photo[indice]);
+    content = content.replace("ALTERNATIVE_PHOTO", product_alternative_photo[indice]);
+    content = content.replace("DESCRIPTION", product_descriptions[indice]);
+    if (product_stocks[indice] != 0) {
+        content = content.replace("BUTTON", `<button class="buy_button"><a style="text-decoration:none; color:rgb(53, 53, 53)" href="/anadir">Añadir al carrito</a></button>`);
+    } else {
+        content = content.replace("BUTTON", 'No hay stock de este producto');
+    }
+
+    return content;
+}
+```
+Además distinguimos si tiene stock para añadirlo al carrito o si no quedan unidades.
+
 # Manual de usuario
 Hola comprador con buen gusto! A continuación le vamos a explicar las claves para poder acceder a la tienda con lo último en juegos de mesa. Solo tendrá que seguir los siguientes pasos:
 1. Descarga el repositorio correspondiente a la carpeta de tienda.
