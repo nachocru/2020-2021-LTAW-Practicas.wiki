@@ -18,8 +18,11 @@ es la de chat, ya que las otras corresponden con ejercicios de sesiones de labor
 Dentro de esta carpeta nos encontramos los siguientes archivos:
 
 * **gitignore**: *Fichero que omite que se suban los módulos de node*  
-* **chat-server.js**: *Seervidor de nuestro chat*   
-* **package-loock.json**: *Con las dependencias del programa* 
+* **index.html**: *Fichero con nuestra interfaz gráfica de Electron*
+* **index.css**: *Fichero con los estilos de la página de Electron*
+* **index.js**: *Fichero con el proceso de renderizado* 
+* **main.js**: *Proceso principal que toma el control al arrancar la aplicación electron*     
+* **package-lock.json**: *Con las dependencias del programa* 
 * **package.json**: *Con la información del proyecto*
 * **public**: *Carpeta con los ficheros estáticos*
   * **background.png**: *Imagen de fondo del chat*
@@ -29,7 +32,6 @@ Dentro de esta carpeta nos encontramos los siguientes archivos:
   * **home.html**: *Página estática de nuestra pantalla de inicio*
   * **home.css**: *Página de estilo de nuestra pantalla de inicio*
 
-Vamos a dividir la explicación de la parte técnica entre front y back:
 
 ## Front
 
