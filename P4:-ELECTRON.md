@@ -32,219 +32,163 @@ Dentro de esta carpeta nos encontramos los siguientes archivos:
   * **home.html**: *Página estática de nuestra pantalla de inicio*
   * **home.css**: *Página de estilo de nuestra pantalla de inicio*
 
+La parte de **back** y front relativa al chat no se ha modificado respecto a la práctica anterior. Las páginas estáticas son las mismas y el funcionamiento y lógicas también. Sin embargo hemos añadido la tecnología de Electron, con su interfaz gráfica incluida. Distinguimos 3 apartados principales:
 
-## Front
-
-Inicialmente tenemos la página de inicio llamada **home.html**, que será la que se cargue al escribir en el  
-navegador la dirección de nuestro localhost seguido del puerto donde escucha el servidor.
-
-Esta será una página normal html cuyos estilos están definidos en el fichero **home.css** también en la carpeta public  
-mediante ```<link rel="stylesheet" href="home.css">```
-
-Dentro del body de este fichero, lo que tenemos principalmente es un formulario para que el usuario introduzca  
-el nombre de usuario con el que quiere acceder al chat y el color con el que quiera visualizar sus mensajes.
-
-El formulario lo obtenemos mediante el código:
+## Interfaz gráfica
+Es la que se encuentra en el fichero **index.html** y será la interfaz que veemos al lanzar nuestra aplicación Electron. Esta es la parte del body de nuestro fichero:
 ```html
-        <form action="/procesar" method="get" class="form">
-            Nombre de usuario:
-            <input type="text" name="name" />
-            <p></p>
-            Color (yellow, green, blue, red... black default)
-            <input type="text" name="color" />
-            <p></p>
-            <input type="submit" value="Entrar al chat" />
-        </form>
-```
-donde /procesar será la url de procesamiento que recibirá el servidor y de la cual extraerá los campos name y color  
-definidos con inputs.
-
-Aparte de la página de inicio, nos encontramos con la página del chat en si, contenida en el fichero **chat.html**.  
-En este fichero **html** tenemos identificada su hoja de estilos en el fichero **chat.css** que definimos con:
-```<link rel="stylesheet" href="chat.css">```  
-Aparte, como en esta pantalla vamos a haceer uso de *websockets* y de un *cliente* que nos gestionará el envío  
-y recepción de mensajes debemos añadir lo siguiente:
-```html
-    <!-- Cargar la biblioteca Socket.IO. Nos la debe entregar el servidor -->
-    <script src="/socket.io/socket.io.js"></script>
-
-    <!-- Cliente que usa los Sockets.io-->
-    <script src="chat-client.js" defer></script>
-```  
-Dentro del cuerpo de este fichero nos encontramos el contenedor del chat:
-```html
-   <div class="content">
-
-        <div class="title">
-            <h2>Welcome to the chat</h2>
+<body>
+    <h1>HOME CHAT (Server)</h1>
+    <div class="container">
+        <div class="info">
+            <hr>
+            <h2>Información:</h2>
+            <ul>
+                <li>Arquitectura: <span id="info1" class="blue"></span> </li>
+                <li>Plataforma: <span id="info2" class="blue"></span></li>
+                <li>Directorio: <span id="info3" class="blue"></span></li>
+                <li>Versión de node: <span id="info4" class="blue"></span> </li>
+                <li>Versión de Electron: <span id="info5" class="blue"></span></li>
+                <li>Versión de Chrome: <span id="info6" class="blue"></span></li>
+            </ul>
+            <h2>Usuarios conectados:</h2>
+            <div class="users">
+                <span id="info8" class="blue"></span>
+            </div>
+            <h2>Dirección IP:</h2>
+            <span id="URL" class="blue"></span>
         </div>
 
-        <div class="chat">
-            <h3>Mensajes recibidos</h3>
-            <div class="messages" id="display"></div>
-            <input class="input" type="text" placeholder="Escribe aquí los mensajes..." autocomplete="off" id="msg_entry">
-            <button>Enviar</button>
+        <div class="info">
+            <hr>
+            <h2>Pruebas</h2>
+            <p> <input type="button" value="Enviar un mensaje a los usuarios" id="btn_test"> </p>
+            <h2>Mensajes:</h2>
+            <div class="" id="display"></div>
         </div>
+
     </div>
-```
-El contenedor de los mensajes del chat, comprendido en la clase div.messages tiene el siguiente estilo:
-```css
-div.messages {
-    background-color: lightblue;
-    height: 350px;
-    overflow-y: scroll;
-    padding-top: 20px;
-    border-radius: 20px;
-}
-```
-Con el parámetro *overflow-y: scroll* conseguimos que se produzca un scroll en los mensajes cuando  
-el tamaño supera la altura del contenedor de los mensajes.
 
-Por último vamos a comentar el fichero **chat-client.js**, que será el cliente que nos gestione el envío y  
-recepción de mensajes. 
-En primer lugar este fichero obtiene los elementos donde se escriben los mensajes y donde se van a mostrar en el chat  
-para darles un tratamiento posteriormente. A continuación se crea el websocket para establecer la conexión con el servidor.
+
+</body>
+
+</html>
+```
+Destacamos como los distintos apartados de información tienen diferentes ids sobre las que se cargará la información que devuelva el servidor.
+
+## Fichero con el proceso de renderizado
+
+Se encuentra en el fichero **index.js** y este es su contenido:
 ```javascript
-//-- Elementos del interfaz
+const electron = require('electron');
+
+console.log("Hola desde el proceso de la web...");
+
+//-- Obtener elementos de la interfaz
+const btn_test = document.getElementById("btn_test");
 const display = document.getElementById("display");
-const msg_entry = document.getElementById("msg_entry");
+const info1 = document.getElementById("info1");
+const info2 = document.getElementById("info2");
+const info3 = document.getElementById("info3");
+const info4 = document.getElementById("info4");
+const info5 = document.getElementById("info5");
+const info6 = document.getElementById("info6");
+const info7 = document.getElementById("info7");
+const URL = document.getElementById("URL");
+const QR = document.getElementById("QR");
+const print = document.getElementById("print");
 
-//-- Crear un websocket. Se establece la conexión con el servidor
-const socket = io();
-```
+//-- Acceder a la API de node para obtener la info
+//-- Sólo es posible si nos han dado permisos desde
+//-- el proceso princpal
+info1.textContent = process.arch;
+info2.textContent = process.platform;
+info3.textContent = process.cwd();
+info4.textContent = process.versions.node;
+info5.textContent = process.versions.electron;
+info6.textContent = process.versions.chrome;
 
-Cuando le damos al botón de enviar un mensaje o pulsamos enter, el cliente entrará en esta función:
-```javascript
-msg_entry.onchange = () => {
-    // Obtenemos el nombre del usuario
-    let params = window.location.search;
-    let urlParams = new URLSearchParams(params);
-    let name = urlParams.get('name');
-    // Si contiene algún valor
-    if (msg_entry.value)
-        socket.send(name + ': ' + msg_entry.value); // Mandamos el mensaje junto con el nombre de usuario
-    msg_entry.value = "";
+// -- Cuando apretamos el botón enviamos a todos los usuarios del chat un mensaje
+btn_test.onclick = () => {
+    console.log("Botón apretado!");
+    electron.ipcRenderer.invoke('test', "Hola desde el Home Chat Server!");
 }
-```
-Lo primero que hacemos será obtener de la url del navegador el nombre que el usuario ha elegido en el formulario inicial,  
-para mandárselo al servidor junto con el mensaje mediante el *socket.send* (siempre y cuando este mensaje no esté vacío).  
-Por otro lado, cuando se recibe un mensaje por parte del servidor, entraremos en la siguiente función:
-```javascript
-socket.on("message", (msg) => {
-    // Recibimos mensaje del servidor
-    // Obtenemos el color que ha elegido el usuario para su chat
-    let params = window.location.search;
-    let urlParams = new URLSearchParams(params);
-    let color = urlParams.get('color');
-    // Mostramos el mensaje en el chat
-    display.innerHTML += '<p style="color:' + color + '" class="messages">' + '> ' + msg + '</p>';
+
+// -- Recibir los usuarios conectados al chat
+electron.ipcRenderer.on('users', (event, message) => {
+    console.log("Recibido: " + message);
+    info8.textContent = message;
+});
+
+// -- Los usuarios del chat escriben algún mensaje
+electron.ipcRenderer.on('message', (event, message) => {
+    console.log("Recibido: " + message);
+    display.innerHTML += '<p class="messages">' + '> ' + message + '</p>';
+});
+
+// -- Los usuarios del chat escriben algún mensaje
+electron.ipcRenderer.on('url', (event, message) => {
+    URL.innerHTML = '<a href="' + message + '">' + message + '</a>';
 });
 ```
-Al igual que antes, primero obtenemos de la url el parámetro color para pintar los mensajes en su chat personalizado  
-del color que haya seleccionado en el formulario. Por último añadimos en el display que habíamos obtenido del  
-fichero html previamente el mensaje que nos devuelve el servidor, con el color indicado,
-
-## Back
-
-La parte de back o servidor se compone únicamente de un fichero, el **chat-server.js**.
-Lo primero que debemos hacer es cargar las dependencias, definir una variable para el conteo de usuarios conectados,  
-definir el puerto donde escuchará el servidor, crear la aplicación web, el servidor y el servidor de websockets:
+En este fichero es donde se producen básicamente la sustitución de los ids obtenidos del fichero html por la información que devuelve el servidor, mediante el método *textContent* o el *innerHTML*. En este fichero también recibiremos mensajes del servidor identificados con cierto nombre. Por ejemplo en este fragmento
 ```javascript
-//-- Cargar las dependencias
-const socket = require('socket.io');
-const http = require('http');
-const express = require('express');
-const colors = require('colors');
-const fs = require('fs');
-
-var users = 0; // Contador con el número de usuarios conectados al chat
-
-const PUERTO = 9000; // Puerto donde escuchamos
-
-//-- Crear una nueva aplciacion web
-const app = express();
-
-//-- Crear un servidor, asosiaco a la App de express
-const server = http.Server(app);
-
-//-- Crear el servidor de websockets, asociado al servidor http
-const io = socket(server);
-```
-Nuestro punto de entada a la aplicación nos redirigirá a la pantalla de home:
-```javascript
-app.get('/', (req, res) => {
-    res.send(fs.readFileSync('./public/home.html', 'utf-8'));
+electron.ipcRenderer.on('users', (event, message) => {
+    console.log("Recibido: " + message);
+    info8.textContent = message;
 });
 ```
-Y cuando se reciba la url de procesamiento nos llevará a la sala del chat, donde se realizará la conexión de los websockets:
+recibiremos los mensajes identificados con la palabra *users* correspondiente con el número de seguidores conectados al chat.
+Además tenemos un botón de pruebas que nos permite enviar un mensaje al servidor con el método *electron.ipcRenderer.invoke*
+
+## Proceso principal
+
+Es el fichero que se lanza cuando arrancamos la aplicación electron y se encuentra en el **main.js**. 
+Vamos a destacar la parte relativa a electron ya que la lógica de gestión de mensajes por websockets es idéntica a la implementada en la práctica 3. Lo primero que debemos hacer es cargar el módulo de electron y definir la variable para acceder a la ventana principal. Estableceremos el punto de entrada a la aplicación electron definiendo un ancho y un alto de la ventana y finalmente cargaremos la interfaz gráfica y enviaremos información del número de usuarios conectados y de la url de entrada al chat.
 ```javascript
-app.get('/procesar', (req, res) => {
-    res.send(fs.readFileSync('./public/chat.html', 'utf-8'));
-});
-```
-Por último vamos a analizar la función principal de recepción de mensajes por parte del servidor:
-```javascript
-io.on('connect', (socket) => {
+//-- Cargar el módulo de electron
+const electron = require('electron');
 
-    users += 1;
+console.log("Arrancando electron...");
+const url = 'http://' + ip.address() + ':' + PUERTO + '/public/home.html';
 
-    console.log('** NUEVA CONEXIÓN **'.yellow);
-    io.send('Nuevo usuario conectado');
-    socket.send('Bienvenid@ al chat de Nacho :)');
-    //-- Evento de desconexión
-    socket.on('disconnect', function() {
-        users -= 1;
-        console.log('** CONEXIÓN TERMINADA **'.yellow);
-        io.send('Usuario desconectado');
-    });
+//-- Variable para acceder a la ventana principal
+//-- Se pone aquí para que sea global al módulo principal
+let win = null;
 
-    //-- Mensaje recibido
-    socket.on("message", (msg) => {
-        // -- Comprobamos si es un comando
-        if (msg.split(': ')[1].startsWith('/')) {
-            switch (msg.split(': ')[1]) {
-                case '/help':
-                    socket.send('Estos son los comandos disponibles en la sala de chat:<br> /help: Donde se encuentra ahora, se muestra un menú con las posibles opciones del chat.<br> /list: Se mostrará el número de usuarios conectados al chat.<br> /hello: El chat le devolverá el saludo.<br> /date: Se mostrará la fecha actual.' + users);
-                    break;
-                case '/list':
-                    socket.send('Usuarios conectados: ' + users);
-                    break;
-                case '/hello':
-                    socket.send('Hola! Espero que estés teniendo una agradable conversación!');
-                    break;
-                case '/date':
-                    var currentdate = new Date();
-                    var datetime = "Hoy es " + currentdate.getDate() + "/" +
-                        (currentdate.getMonth() + 1) + "/" +
-                        currentdate.getFullYear() + " y son las " +
-                        currentdate.getHours() + ":" +
-                        currentdate.getMinutes() + ":" +
-                        currentdate.getSeconds();
-                    socket.send(datetime);
-                    break;
-                default:
-                    // No hacer nada, tampoco se reenvía el mensaje.
-                    break;
-            }
-        } else {
-            console.log("Mensaje Recibido!: " + msg.blue);
-            //-- Reenviarlo a todos los clientes conectados
-            io.send(msg);
+//-- Punto de entrada. En cuanto electron está listo,
+//-- ejecuta esta función
+electron.app.on('ready', () => {
+    console.log("Evento Ready!");
+
+    //-- Crear la ventana principal de nuestra aplicación
+    win = new electron.BrowserWindow({
+        width: 800, //-- Anchura 
+        height: 800, //-- Altura
+
+        //-- Permitir que la ventana tenga ACCESO AL SISTEMA
+        webPreferences: {
+            nodeIntegration: true,
+            contextIsolation: false
         }
-
     });
 
+    //-- Cargar interfaz gráfica en HTML
+    win.loadFile("index.html");
+    win.webContents.send('users', users);
+    win.webContents.send('url', url);
 });
 ```
-Cuando se produce una nueva conexión *(io.on)* se aumenta la variable de usuarios conectados en 1, se le envía  
-un mensaje de saludo a ese usuario con *socket.send* y se avisa a todos los usarios de que hay uno nuevo conectado  
-con io.send. De igual forma, cuando un usario se desconecta, realizamos los mismos pasos a la inversa.
-Entraremos en socket.on cuando se reciba un mensaje, y tras quitarle la parte inicial correspondiente al nombre  
-del usario mediante un split, comprobaremos si se trata de un mensaje o un comando que empieza por /. Si se trata  
-de un mensaje normal, se reenvía a todos los usarios para que lo vean, pero si se trata de un comando especial  
-solo se le enseñará al usuario que lo ha solicitado. Para el comando especial */date* hemos utilizado el método de javascript  
-getDate para obtener la fecha actual, que se guardará en un formato Date. Posteriormente le iremos dando el formato que nos  
-interesa extrayendo el mes, día, año, etc.
+
+Cada vez que se reciben mensajes por parte de los usuarios del chat se enviarán a la interfaz de nuestra aplicación electron mediante ```win.webContents.send('message', msg);``` que con el identificador *message* el fichero **index.js** sabrá cómo tratarlo.
+También cada vez que se recibe un mensaje desde la interfaz de electron se lo reenviaremos a todos los usuarios del chat.
+```javascript
+electron.ipcMain.handle('test', (event, msg) => {
+    console.log("-> Mensaje: " + msg);
+    // Reenviar a todos los usuarios del chat
+    io.send(msg);
+});
+```
 
 # Manual de usuario
 Bienvenid@ cibernauta, a continuación deberá seguir los siguientes pasos para poder chatear!
