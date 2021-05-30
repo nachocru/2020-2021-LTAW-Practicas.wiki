@@ -191,15 +191,15 @@ electron.ipcMain.handle('test', (event, msg) => {
 ```
 
 # Manual de usuario
-Bienvenid@ cibernauta, a continuación deberá seguir los siguientes pasos para poder chatear!
+Hola electronófilo!! A continuación te explicaremos los pasos a seguir para disfrutar al máximo de esta maravillosa aplicación.
 1. En primer lugar descarga el repositorio correspondiente a este chat.
 2. Para poder ejecutar el programa, necesitará instalar los módulos necesarios de los que depende.  
 Para ello ejecute *npm install* en una terminal dentro del repositorio del chat.
-3. Ya tiene todo listo para ejecutar el programa, ahora escriba npm start y se lanzará el servidor del chat.
-4. Para acceder al chat, abra un navegador y escriba *localhost:9000* o bien *127.0.0.1:9000*.
+3. Ya tiene todo listo para ejecutar el programa, ahora escriba npm start y se lanzará nuestra aplicación electron con la interfaz gráfica.
+En esta interfaz observará información relativa al sistema así como el número de usuarios conectados al chat y la dirección IP que nos da acceso al chat como usuario.
+4. Si copiamos esta dirección y la pegamos en un navegador que esté conectado a la misma red wifi, ya sea en un ordenador, móvil, tablet...; estaremos en nuestro punto de entrada al chat.
 5. Se le mostrará su pantalla de acceso al chat, para poder entrar deberá seleccionar un nombre de usuario con  
-el que se le reconocerá en el chat y un color para personalizar los mensajes de su chat. 
-Es importante que el nombre de los colores se escriban en inglés, ya sabes, este chat no tiene fronteras ;)
+el que se le reconocerá en el chat y un color para personalizar los mensajes de su chat en inglés. 
 6. Cuando pulsas en el botón accederás al chat, en él se te mostrará un mensaje de bienvenida y se te avisará cuando un usuario  
 nuevo se conecte o alguno existente se desconecte.
 7. Ahora ya puedes escribir y enviar mensajes!! Ya sea pulsando en enter o bien pulsando en el botón de enviar.
@@ -210,8 +210,10 @@ nuevo se conecte o alguno existente se desconecte.
   - /date, se te mostrará la fecha y hra actuales.
 9. Puedes iniciar tantas sesiones como quieras en distintas pestañas de navegador. De esta manera muchos usuarios se podrán
 comunicar entre si!!
+10. Volviendo a la interfaz de nuestra aplicación electron, también se nos irán mostrando todos los mensajes que envíen los usuarios del chat, a excepción de los comandos especiales explicados anteriormente.
+11. Por último, tenemos un botón de pruebas para enviar desde este servidor un mensaje a todos los usuarios que están activos en el chat saludándoles.
+12. Ya eres el máster de los chats! No hay usuario que se te resista!!
 
 # Mejoras
 Como mejoras para esta práctica se han añadido las siguientes:
-- Posibilidad de identificar a los usuarios con un nombre de usuario.
-- Posibilidad de personalizar el color de los mensajes del chat de cada usuario.
+- Información extra del sistema como la arquitectura, la máquina o el directorio.
